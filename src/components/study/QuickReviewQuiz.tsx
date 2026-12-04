@@ -55,23 +55,23 @@ export const QuickReviewQuiz = React.memo(function QuickReviewQuiz({
   return (
     <Card>
       <CardHeader className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-col gap-1">
+        <div className="flex w-full flex-wrap items-start justify-between gap-2">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
             <CardTitle>{title}</CardTitle>
             <CardDescription>
               Select an answer for each question to check your understanding.
             </CardDescription>
           </div>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary">
-              Score: {correctCount} / {questions.length}
-            </Badge>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             {answeredCount > 0 ? (
               <Button variant="outline" size="sm" onClick={handleReset}>
                 <HugeiconsIcon icon={RotateLeft01Icon} data-icon="inline-start" />
                 Reset
               </Button>
             ) : null}
+            <Badge variant="secondary">
+              Score: {correctCount} / {questions.length}
+            </Badge>
           </div>
         </div>
         <Progress value={progressValue} />
