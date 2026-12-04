@@ -17,6 +17,11 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
+import {
+  CrystallinityAndPhaSketch,
+  PolymerArchitecturesSketch,
+  ThermoplasticVsThermosetSketch,
+} from "./Unit2Sketches";
 
 interface Part2PolymersProps {
   searchQuery?: string;
@@ -28,30 +33,53 @@ function matchesQuery(query: string, text: string): boolean {
   return text.toLowerCase().includes(q);
 }
 
+export const PART2_SECTION_KEYWORDS = {
+  fundamentals:
+    "part ii polymeric materials 5 fundamentals polymers monomer polymerization ethene c2h4 polythene 100,000 100000 historical milestones natural dna rna proteins polysaccharides rubber thomas hancock charles goodyear vulcanization pvc 1838 polystyrene 1839 bakelite 1909 rayon 1911 herman staudinger 1919 functionality f=1 f=2 f>=3 monofunctional bifunctional polyfunctional linear cross-linked network",
+  classification:
+    "part ii polymeric materials 6 classification polymers origin source structure mode formation addition condensation thermal response molecular forces elastomers fibers tacticity isotactic syndiotactic atactic crystallinity polarity homo-chain hetero-chain linear cyclic branched network cross-linked thermoplastics thermosetting van der waals covalent recyclable moldable polyethylene polypropylene teflon ptfe polyurethanes di-isocyanate polyol bakelite phenolic resins phenol formaldehyde novolac resol curing",
+  properties:
+    "part ii polymeric materials 7 key polymer properties molecular weight degree of polymerization dp xn mn mw m0 56,000 56000 28 2000 worked example flow viscosity commercial range crystallinity amorphous tacticity branching hdpe ldpe intermolecular forces hydrogen bonding nylon cooling rate x-ray diffraction xrd density differential scanning calorimetry dsc melting enthalpy opaque transparent pmma polycarbonate pet polystyrene",
+  generalApps:
+    "part ii polymeric materials 8 general applications polymers packaging bags bottles automotive interiors bumpers medical sutures prosthetics textiles fabrics carpets electronics wire coatings insulating construction agriculture pipes panels films",
+  biodegradable:
+    "part ii polymeric materials 9 biodegradable polymers recent innovations non-toxic co2 h2o biomass natural starch cellulose chitosan synthetic pla pga pcl pbs microbial pha phb polylactic acid c3h4o2 corn starch sugarcane cassava polycondensation ring-opening 3d printing mulch films polyhydroxyalkanoates carbon-excess nitrogen phosphorus cupriavidus necator alcaligenes eutrophus bacillus megaterium fermentation cell harvesting extraction purification phv phbv pho phhx water-insoluble microbeads",
+} as const;
+
+export function hasPart2Match(searchQuery: string): boolean {
+  return (
+    matchesQuery(searchQuery, PART2_SECTION_KEYWORDS.fundamentals) ||
+    matchesQuery(searchQuery, PART2_SECTION_KEYWORDS.classification) ||
+    matchesQuery(searchQuery, PART2_SECTION_KEYWORDS.properties) ||
+    matchesQuery(searchQuery, PART2_SECTION_KEYWORDS.generalApps) ||
+    matchesQuery(searchQuery, PART2_SECTION_KEYWORDS.biodegradable)
+  );
+}
+
 export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
   const showFundamentals = matchesQuery(
     searchQuery,
-    "5 fundamentals polymers monomer polymerization ethene polythene historical milestones natural dna rna proteins polysaccharides rubber thomas hancock charles goodyear vulcanization pvc 1838 polystyrene 1839 bakelite 1909 rayon 1911 herman staudinger 1919 functionality f=1 f=2 f>=3 monofunctional bifunctional polyfunctional linear cross-linked network"
+    PART2_SECTION_KEYWORDS.fundamentals
   );
 
   const showClassification = matchesQuery(
     searchQuery,
-    "6 classification polymers origin source structure mode formation addition condensation thermal response molecular forces elastomers fibers tacticity isotactic syndiotactic atactic crystallinity polarity homo-chain hetero-chain linear cyclic branched network cross-linked thermoplastics thermosetting van der waals covalent teflon ptfe polyurethanes bakelite phenolic resins novolac resol formaldehyde"
+    PART2_SECTION_KEYWORDS.classification
   );
 
   const showProperties = matchesQuery(
     searchQuery,
-    "7 key polymer properties molecular weight degree of polymerization dp xn mn mw m0 56000 28 2000 flow viscosity commercial range crystallinity amorphous tacticity branching hdpe ldpe intermolecular forces hydrogen bonding nylon cooling rate x-ray diffraction xrd density differential scanning calorimetry dsc opaque transparent pmma polycarbonate pet"
+    PART2_SECTION_KEYWORDS.properties
   );
 
   const showGeneralApps = matchesQuery(
     searchQuery,
-    "8 general applications polymers packaging automotive medical sutures prosthetics textiles electronics wire coatings construction agriculture pipes mulch"
+    PART2_SECTION_KEYWORDS.generalApps
   );
 
   const showBiodegradable = matchesQuery(
     searchQuery,
-    "9 biodegradable polymers recent innovations natural starch cellulose chitosan synthetic pla pga pcl pbs microbial pha phb polylactic acid c3h4o2 corn starch sugarcane cassava polycondensation ring-opening 3d printing polyhydroxyalkanoates carbon-excess nitrogen phosphorus cupriavidus necator alcaligenes eutrophus bacillus megaterium fermentation cell harvesting extraction purification phv phbv pho phhx"
+    PART2_SECTION_KEYWORDS.biodegradable
   );
 
   if (
@@ -209,6 +237,8 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               </div>
             </CardContent>
           </Card>
+
+          <PolymerArchitecturesSketch />
         </section>
       ) : null}
 
@@ -423,6 +453,8 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               </Alert>
             </CardContent>
           </Card>
+
+          <ThermoplasticVsThermosetSketch />
         </section>
       ) : null}
 
@@ -467,9 +499,11 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               <Alert>
                 <AlertTitle>Worked Example</AlertTitle>
                 <AlertDescription>
-                  If <Math tex="M_n = 56{,}000" /> and <Math tex="M_0 = 28" />,
-                  then{" "}
-                  <Math tex="DP_n = \frac{56{,}000}{28} = 2000" />.
+                  <p>
+                    If <Math tex="M_n = 56{,}000" /> and <Math tex="M_0 = 28" />
+                    , then{" "}
+                    <Math tex="DP_n = \frac{56{,}000}{28} = 2000" />.
+                  </p>
                 </AlertDescription>
               </Alert>
 
@@ -734,7 +768,7 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
           </Card>
 
           <Tabs defaultValue="pla" className="w-full">
-            <TabsList className="flex h-auto w-full flex-wrap justify-start">
+            <TabsList className="flex min-h-9 w-full flex-wrap justify-start group-data-[orientation=horizontal]/tabs:h-auto">
               <TabsTrigger value="pla">A. Polylactic Acid (PLA)</TabsTrigger>
               <TabsTrigger value="phas">
                 B. Polyhydroxyalkanoates (PHAs)
@@ -914,6 +948,8 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               </Card>
             </TabsContent>
           </Tabs>
+
+          <CrystallinityAndPhaSketch />
         </section>
       ) : null}
     </div>

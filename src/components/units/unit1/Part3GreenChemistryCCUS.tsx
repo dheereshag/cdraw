@@ -17,7 +17,9 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
+import { InkHighlight } from "@/components/study/SketchCanvas";
 import type { Unit1PartProps } from "./Part1IndustrialChemistry";
+import { CcusValueChainSketch } from "./Unit1Sketches";
 
 const GREEN_PRINCIPLES: {
   num: number;
@@ -269,8 +271,11 @@ export function Part3GreenChemistryCCUS({
             <CardHeader>
               <CardTitle>8. Environmental &amp; Green Chemistry</CardTitle>
               <CardDescription>
-                <strong>Green Chemistry</strong> (sustainable or environmentally
-                benign chemistry) focuses on designing chemical products and
+                <InkHighlight type="underline">
+                  <strong>Green Chemistry</strong>
+                </InkHighlight>{" "}
+                (sustainable or environmentally benign chemistry) focuses on
+                designing chemical products and
                 processes that reduce or eliminate the use and generation of
                 hazardous substances, waste, and excessive energy consumption.
               </CardDescription>
@@ -358,11 +363,14 @@ export function Part3GreenChemistryCCUS({
                 plants, cement, steel, chemical industries) and either utilizes
                 it in industrial processes or stores it permanently underground
                 (e.g., saline aquifers, depleted oil fields) to support{" "}
-                <strong>Net Zero Emissions by 2050</strong>.
+                <InkHighlight type="underline">
+                  <strong>Net Zero Emissions by 2050</strong>
+                </InkHighlight>
+                .
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-6">
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-3">
                 <h3 className="text-base font-semibold">CCUS Value Chain</h3>
                 <FormulaBlock
                   label="End-to-End Flow"
@@ -374,6 +382,7 @@ export function Part3GreenChemistryCCUS({
                     and oxy-fuel combustion.)
                   </em>
                 </p>
+                <CcusValueChainSketch />
               </div>
 
               <div className="flex flex-col gap-3">
@@ -440,19 +449,23 @@ export function Part3GreenChemistryCCUS({
                 <Alert>
                   <AlertTitle>Advantages</AlertTitle>
                   <AlertDescription>
-                    Cuts hard-to-abate industrial emissions, supports the
-                    hydrogen economy (blue hydrogen), extends asset life during
-                    energy transition, and creates new{" "}
-                    <Math tex="\text{CO}_2" />
-                    -derived markets.
+                    <p>
+                      Cuts hard-to-abate industrial emissions, supports the
+                      hydrogen economy (blue hydrogen), extends asset life during
+                      energy transition, and creates new{" "}
+                      <Math tex="\text{CO}_2" />
+                      -derived markets.
+                    </p>
                   </AlertDescription>
                 </Alert>
                 <Alert variant="destructive">
                   <AlertTitle>Challenges</AlertTitle>
                   <AlertDescription>
-                    High energy-intensive costs, extensive infrastructure needs
-                    (pipelines, compressors, storage sites), long-term safety
-                    monitoring, and public acceptance.
+                    <p>
+                      High energy-intensive costs, extensive infrastructure needs
+                      (pipelines, compressors, storage sites), long-term safety
+                      monitoring, and public acceptance.
+                    </p>
                   </AlertDescription>
                 </Alert>
               </div>

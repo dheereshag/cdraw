@@ -1,11 +1,15 @@
 import * as React from "react";
 import { Link } from "@void/react";
-import { BookOpen, Menu, Moon, Search, Sun } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  BookOpen01Icon,
+  Menu01Icon,
+  Search01Icon,
+} from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
+import { SumiBrushDivider } from "@/components/study/SumiBrush";
 import {
   Sheet,
   SheetContent,
@@ -25,7 +29,6 @@ interface StudyShellProps {
   activeUnit?: "overview" | "unit1" | "unit2" | "unit3";
   unitTitle?: string;
   unitSubtitle?: string;
-  accentBadge?: string;
   sections?: TocSection[];
   searchQuery?: string;
   onSearchChange?: (value: string) => void;
@@ -43,35 +46,21 @@ export function StudyShell({
   activeUnit = "overview",
   unitTitle,
   unitSubtitle,
-  accentBadge,
   sections = [],
   searchQuery = "",
   onSearchChange,
   children,
 }: StudyShellProps) {
-  const [dark, setDark] = React.useState(false);
-
-  React.useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setDark(isDark);
-  }, []);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-  };
-
   const renderToc = () => (
     <nav className="flex flex-col gap-1">
       {sections.map((sec) => (
         <a
           key={sec.id}
           href={`#${sec.id}`}
-          className="rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="rounded-md border-l-2 border-transparent px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-l-primary hover:bg-muted hover:text-foreground"
         >
           {sec.part ? (
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-primary/80">
               {sec.part}
             </span>
           ) : null}
@@ -95,7 +84,7 @@ export function StudyShell({
                     className="lg:hidden"
                     aria-label="Open table of contents"
                   >
-                    <Menu />
+                    <HugeiconsIcon icon={Menu01Icon} />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-72">
@@ -109,8 +98,14 @@ export function StudyShell({
               </Sheet>
             ) : null}
 
-            <Link href="/" className="flex items-center gap-2 font-semibold">
-              <BookOpen className="size-5" />
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-serif text-lg font-semibold tracking-tight"
+            >
+              <HugeiconsIcon
+                icon={BookOpen01Icon}
+                className="size-5 text-primary"
+              />
               <span>ChemNotes</span>
             </Link>
 
@@ -121,6 +116,11 @@ export function StudyShell({
                   asChild
                   variant={activeUnit === item.id ? "secondary" : "ghost"}
                   size="sm"
+                  className={
+                    activeUnit === item.id
+                      ? "border-b-2 border-primary font-medium text-foreground"
+                      : undefined
+                  }
                 >
                   <Link href={item.href}>{item.label}</Link>
                 </Button>
@@ -128,28 +128,21 @@ export function StudyShell({
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
-            {onSearchChange ? (
-              <div className="relative w-44 sm:w-64">
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Filter topics..."
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  className="pl-8"
-                />
-              </div>
-            ) : null}
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-            >
-              {dark ? <Sun /> : <Moon />}
-            </Button>
-          </div>
+          {onSearchChange ? (
+            <div className="relative w-44 sm:w-64">
+              <HugeiconsIcon
+                icon={Search01Icon}
+                className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground"
+              />
+              <Input
+                type="search"
+                placeholder="Filter topics..."
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                className="pl-8"
+              />
+            </div>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1 overflow-x-auto border-t px-4 py-2 sm:hidden">
@@ -169,10 +162,7 @@ export function StudyShell({
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
         {unitTitle ? (
           <div className="mb-6 flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {accentBadge ? <Badge variant="secondary">{accentBadge}</Badge> : null}
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
               {unitTitle}
             </h1>
             {unitSubtitle ? (
@@ -180,7 +170,7 @@ export function StudyShell({
                 {unitSubtitle}
               </p>
             ) : null}
-            <Separator className="mt-2" />
+            <SumiBrushDivider className="mt-1 max-w-md" />
           </div>
         ) : null}
 
@@ -192,11 +182,11 @@ export function StudyShell({
         >
           {sections.length > 0 ? (
             <aside className="hidden lg:block">
-              <div className="sticky top-20 rounded-lg border bg-card p-3">
-                <p className="mb-2 px-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <div className="sticky top-20 flex max-h-[calc(100vh-6rem)] flex-col overflow-hidden rounded-lg border bg-card p-3">
+                <p className="mb-2 shrink-0 px-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   On this page
                 </p>
-                <ScrollArea className="max-h-[calc(100vh-10rem)]">
+                <ScrollArea className="h-[calc(100vh-10rem)] min-h-0 pr-2">
                   {renderToc()}
                 </ScrollArea>
               </div>

@@ -74,15 +74,15 @@ const SECTION_KEYWORDS: Record<string, string> = {
   "sec-4-processes":
     "basic industrial processes unit operations physical mechanical crushing grinding screening sieving filtration sedimentation centrifugation heat transfer evaporation distillation drying crystallization mass transfer absorption adsorption extraction leaching unit processes chemical nitration sulfonation halogenation hydrogenation oxidation reduction polymerization hydrolysis",
   "sec-5-haber-bosch":
-    "industrial case study ammonia production haber-bosch process nitrogen hydrogen iron catalyst promoters steam reforming water-gas shift equilibrium exothermic fertilizers urea tnt refrigeration",
+    "industrial case study ammonia production haber-bosch haber bosch process nitrogen hydrogen iron catalyst promoters steam reforming water-gas shift equilibrium exothermic fertilizers urea tnt refrigeration",
   "sec-6-fuels":
-    "classification fuels fossil coal anthracite bituminous lignite peat petroleum crude oil black gold natural gas methane biofuels biodiesel bioethanol biomethanol synthetic synfuels ctl gtl btl waste-to-fuel fischer-tropsch mtg pyrolysis fermentation e-fuels hydrogen carbon-neutral",
+    "classification fuels fossil coal anthracite bituminous lignite peat petroleum crude oil black gold natural gas methane biofuels biodiesel bioethanol biomethanol synthetic synfuels ctl gtl btl coal-to-liquid gas-to-liquid biomass-to-liquid waste-to-fuel fischer-tropsch mtg pyrolysis fermentation e-fuels electro-fuels hydrogen carbon-neutral syngas sng kerosene diesel gasoline briquettes pellets algal cellulosic sasol",
   "sec-7-energy-sources":
     "energy sources renewable non-renewable solar wind hydropower biomass geothermal coal petroleum natural gas nuclear uranium thorium sustainability pollution cost",
   "sec-8-green-chemistry":
     "environmental green chemistry 12 principles prevention atom economy less hazardous synthesis safer chemicals solvents supercritical co2 energy efficiency renewable feedstocks reduce derivatives catalysis degradation real-time analysis inherently safer significance applications challenges",
   "sec-9-ccus":
-    "carbon capture utilization storage ccus net zero 2050 value chain compression transport geological storage chemical absorption amines mea physical adsorption zeolites mofs membrane separation cryogenic distillation biological fixation eor urea mineralization synthetic fuels algae dac direct air capture electrochemical bio-ccus blue hydrogen",
+    "carbon capture utilization storage ccus net zero 2050 value chain compression transport geological storage saline aquifers post-combustion pre-combustion oxy-fuel chemical absorption amines mea physical adsorption zeolites mofs membrane separation cryogenic distillation biological fixation eor urea mineralization synthetic fuels algae dac direct air capture climeworks electrochemical bio-ccus blue hydrogen",
   "sec-10-quiz":
     "quick review questions quiz practice test unit operation process petrochemical crude oil nitration fossil biofuels synthetic green chemistry solvent supercritical co2 ccus power generation",
 };
@@ -259,7 +259,8 @@ interface Unit1ViewProps {
 }
 
 export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const deferredQuery = React.useDeferredValue(searchQuery);
+  const normalizedQuery = deferredQuery.trim().toLowerCase();
 
   const visibleSectionIds = React.useMemo(() => {
     if (!normalizedQuery) {
@@ -290,10 +291,12 @@ export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
         <Alert>
           <AlertTitle>No matching topics</AlertTitle>
           <AlertDescription>
-            No Unit 1 sections matched &ldquo;{searchQuery}&rdquo;. Try a
-            different keyword such as &ldquo;Haber-Bosch&rdquo;,
-            &ldquo;biofuels&rdquo;, &ldquo;CCUS&rdquo;, or &ldquo;green
-            chemistry&rdquo;.
+            <p>
+              No Unit 1 sections matched &ldquo;{searchQuery}&rdquo;. Try a
+              different keyword such as &ldquo;Haber-Bosch&rdquo;,
+              &ldquo;biofuels&rdquo;, &ldquo;CCUS&rdquo;, or &ldquo;green
+              chemistry&rdquo;.
+            </p>
           </AlertDescription>
         </Alert>
       ) : null}

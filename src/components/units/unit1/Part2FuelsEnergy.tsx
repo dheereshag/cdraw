@@ -178,17 +178,21 @@ export function Part2FuelsEnergy({
                   <Alert>
                     <AlertTitle>Advantages</AlertTitle>
                     <AlertDescription>
-                      Cleaner environment, reduced global warming risk, no
-                      hazardous <Math tex="\text{CO}" /> or{" "}
-                      <Math tex="\text{SO}_x" /> emissions.
+                      <p>
+                        Cleaner environment, reduced global warming risk, no
+                        hazardous <Math tex="\text{CO}" /> or{" "}
+                        <Math tex="\text{SO}_x" /> emissions.
+                      </p>
                     </AlertDescription>
                   </Alert>
                   <Alert variant="destructive">
                     <AlertTitle>Disadvantages</AlertTitle>
                     <AlertDescription>
-                      High labor/storage space requirements, high water
-                      consumption in dry climates, and competition for
-                      agricultural land.
+                      <p>
+                        High labor/storage space requirements, high water
+                        consumption in dry climates, and competition for
+                        agricultural land.
+                      </p>
                     </AlertDescription>
                   </Alert>
                 </div>

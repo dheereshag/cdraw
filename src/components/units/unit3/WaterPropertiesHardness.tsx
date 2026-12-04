@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
 import { Droplets, FlaskConical, Info, Scale } from "lucide-react";
+import { EdtaTitrationSketch, WaterGeometrySketch } from "./Unit3Sketches";
 
 interface WaterPropertiesHardnessProps {
   visibleSections?: Set<string>;
@@ -192,6 +193,8 @@ export function WaterPropertiesHardness({
                 </div>
               </div>
 
+              <WaterGeometrySketch />
+
               <div className="flex flex-col gap-2">
                 <h3 className="text-sm font-semibold">
                   Physical Properties of Water
@@ -359,6 +362,7 @@ export function WaterPropertiesHardness({
                     </li>
                   </ol>
                 </div>
+                <EdtaTitrationSketch />
               </div>
 
               <Separator />

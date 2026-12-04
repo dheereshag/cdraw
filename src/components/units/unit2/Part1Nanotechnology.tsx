@@ -17,6 +17,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
+import { NanomaterialDimensionsSketch } from "./Unit2Sketches";
 
 interface Part1NanotechnologyProps {
   searchQuery?: string;
@@ -159,27 +160,47 @@ const NANO_PROPERTIES = [
   },
 ];
 
+export const PART1_SECTION_KEYWORDS = {
+  fundamentals:
+    "part i nanotechnology 1 fundamentals nanoscale 1-100 1–100 nm scale reference 10^-9 0.000000001 surface area volume ratio adsorption reactivity mechanical strength quantum effects tunneling confinement discrete energy levels size-dependent melting point solubility conductivity color self-assembly molecular precision nanofabrication",
+  classification:
+    "part i nanotechnology 2 classification nanomaterials dimensions 0d 1d 2d 3d point-like needle wire plate sheet bulk graphene nanosheets nanofilms nanolayers mxenes h-bn tmds mofs dendrimers colloids fullerenes buckyballs c60 carbon nanotubes swcnts mwcnts nanodiamonds pure metal au ag pt cu metal oxide monps titanium dioxide tio2 zinc oxide zno iron oxides fe2o3 fe3o4 copper oxides cuo cu2o silver oxide ag2o aluminum oxide al2o3 cerium oxide ceo2 metal-doped metal-organic frameworks composites organic polymeric nanospheres nanocapsules polymeric micelles quantum dots",
+  properties:
+    "part i nanotechnology 3 properties nano-scale mechanical tensile strength hardness flexibility adhesion elastic modulus cnts electrical electronic barium titanate bt perovskite piezoelectric optical light absorption scattering emission beer-lambert surface plasmon resonance quantum dots thermal conductors insulators graphene sio2 polycarbonate magnetic superparamagnetism mri chemical surface energy catalytic adsorption",
+  applications:
+    "part i nanotechnology 4 major applications recent innovations nanoelectronics moore law 7 nm 20-billion-transistor ballistic transport molecular electronics cnt-fets single-electron transistors sets coulomb blockade quantum dot qled nanowire zno inp si memristors nanomedicine targeted drug delivery liposomes dendrimers polymeric gold silica diagnostics imaging mri covid-19 point-of-care cancer therapy epr enhanced permeability retention active targeting doxil nanofibers silver wound dressings nanosensors chemical biological biosensors physical co2 nox glucose wearables energy solar hydrogen fuel cells batteries environment water purification air filtration nanocatalysts remediation zero-valent iron consumer textiles uv sunscreens food packaging industrial scratch-resistant self-cleaning coatings nano-lubricants concrete",
+} as const;
+
+export function hasPart1Match(searchQuery: string): boolean {
+  return (
+    matchesQuery(searchQuery, PART1_SECTION_KEYWORDS.fundamentals) ||
+    matchesQuery(searchQuery, PART1_SECTION_KEYWORDS.classification) ||
+    matchesQuery(searchQuery, PART1_SECTION_KEYWORDS.properties) ||
+    matchesQuery(searchQuery, PART1_SECTION_KEYWORDS.applications)
+  );
+}
+
 export function Part1Nanotechnology({
   searchQuery = "",
 }: Part1NanotechnologyProps) {
   const showFundamentals = matchesQuery(
     searchQuery,
-    "1 fundamentals nanotechnology nanoscale 1-100 nm scale reference 10^-9 surface area volume ratio quantum effects tunneling confinement size-dependent self-assembly molecular precision"
+    PART1_SECTION_KEYWORDS.fundamentals
   );
 
   const showClassification = matchesQuery(
     searchQuery,
-    "2 classification nanomaterials dimensions 0d 1d 2d 3d graphene mxenes h-bn tmds mofs dendrimers fullerenes c60 carbon nanotubes swcnts mwcnts nanodiamonds pure metal au ag pt cu metal oxide monps tio2 zno fe2o3 fe3o4 cuo cu2o ag2o al2o3 ceo2 metal-doped composites organic polymeric nanospheres nanocapsules polymeric micelles quantum dots"
+    PART1_SECTION_KEYWORDS.classification
   );
 
   const showProperties = matchesQuery(
     searchQuery,
-    "3 properties nano-scale mechanical tensile strength cnts electrical electronic barium titanate perovskite piezoelectric optical beer-lambert surface plasmon resonance quantum dots thermal graphene sio2 polycarbonate magnetic superparamagnetism mri chemical surface energy catalytic adsorption"
+    PART1_SECTION_KEYWORDS.properties
   );
 
   const showApplications = matchesQuery(
     searchQuery,
-    "4 major applications recent innovations nanoelectronics moore ballistic transport molecular electronics cnt-fets single-electron transistors sets coulomb blockade quantum dot qled nanowire zno inp si memristors nanomedicine targeted drug delivery liposomes dendrimers polymeric gold silica diagnostics imaging mri covid-19 cancer therapy epr active targeting doxil nanofibers silver nanosensors chemical biological biosensors physical co2 nox glucose wearables energy solar hydrogen fuel cells batteries environment water purification air remediation zero-valent iron consumer uv sunscreens industrial coatings nano-lubricants concrete"
+    PART1_SECTION_KEYWORDS.applications
   );
 
   if (
@@ -229,10 +250,12 @@ export function Part1Nanotechnology({
               <Alert>
                 <AlertTitle>Nano-scale Materials</AlertTitle>
                 <AlertDescription>
-                  Substances with at least one dimension in the{" "}
-                  <Math tex="1\text{--}100\text{ nm}" /> range, exhibiting
-                  physical, chemical, and biological properties that differ
-                  significantly from their bulk counterparts.
+                  <p>
+                    Substances with at least one dimension in the{" "}
+                    <Math tex="1\text{--}100\text{ nm}" /> range, exhibiting
+                    physical, chemical, and biological properties that differ
+                    significantly from their bulk counterparts.
+                  </p>
                 </AlertDescription>
               </Alert>
 
@@ -331,6 +354,8 @@ export function Part1Nanotechnology({
               />
             </CardContent>
           </Card>
+
+          <NanomaterialDimensionsSketch />
 
           <Card>
             <CardHeader>
@@ -522,7 +547,7 @@ export function Part1Nanotechnology({
           </div>
 
           <Tabs defaultValue="nanoelectronics" className="w-full">
-            <TabsList className="flex h-auto w-full flex-wrap justify-start">
+            <TabsList className="flex min-h-9 w-full flex-wrap justify-start group-data-[orientation=horizontal]/tabs:h-auto">
               <TabsTrigger value="nanoelectronics">
                 A. Nanoelectronics
               </TabsTrigger>

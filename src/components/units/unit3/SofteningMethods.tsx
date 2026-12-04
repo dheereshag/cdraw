@@ -13,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
 import { AlertTriangle, CheckCircle2, Filter } from "lucide-react";
+import { SofteningColumnsSketch } from "./Unit3Sketches";
 
 const LIME_SODA_COMPARISON_ROWS = [
   [
@@ -89,7 +90,7 @@ export function SofteningMethods({
             onValueChange={setActiveTab}
             className="flex flex-col gap-4"
           >
-            <TabsList className="w-full flex-wrap sm:w-fit">
+            <TabsList className="h-auto w-full flex-wrap sm:w-fit">
               <TabsTrigger value="lime-soda">A. Lime-Soda Process</TabsTrigger>
               <TabsTrigger value="zeolite">
                 B. Zeolite (Permutit) Process
@@ -222,6 +223,8 @@ export function SofteningMethods({
                 />
               </div>
 
+              <SofteningColumnsSketch />
+
               <div className="grid gap-4 md:grid-cols-2">
                 <Alert>
                   <CheckCircle2 />
@@ -323,6 +326,8 @@ export function SofteningMethods({
                   </p>
                 </div>
               </div>
+
+              <SofteningColumnsSketch />
 
               <div className="grid gap-4 md:grid-cols-2">
                 <Alert>

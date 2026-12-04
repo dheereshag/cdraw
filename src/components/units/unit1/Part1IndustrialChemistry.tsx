@@ -12,6 +12,12 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
+import { InkHighlight } from "@/components/study/SketchCanvas";
+import {
+  BatchVsContinuousSketch,
+  HaberBoschLoopSketch,
+  UnitOpsVsProcessesSketch,
+} from "./Unit1Sketches";
 
 export interface Unit1PartProps {
   isSectionVisible?: (sectionId: string) => boolean;
@@ -229,11 +235,16 @@ export function Part1IndustrialChemistry({
               <Alert>
                 <AlertTitle>Definition</AlertTitle>
                 <AlertDescription>
-                  <strong>Industrial Chemistry</strong> is the branch of
-                  chemistry that applies physical and chemical principles to
-                  transform natural raw materials and their derivatives into
-                  useful commercial products on a large scale, while optimizing
-                  safety, cost, and environmental sustainability.
+                  <p>
+                    <InkHighlight type="underline">
+                      <strong>Industrial Chemistry</strong>
+                    </InkHighlight>{" "}
+                    is the branch of
+                    chemistry that applies physical and chemical principles to
+                    transform natural raw materials and their derivatives into
+                    useful commercial products on a large scale, while optimizing
+                    safety, cost, and environmental sustainability.
+                  </p>
                 </AlertDescription>
               </Alert>
 
@@ -360,6 +371,7 @@ export function Part1IndustrialChemistry({
                   ]}
                   rows={BATCH_VS_CONTINUOUS_ROWS}
                 />
+                <BatchVsContinuousSketch />
               </div>
             </CardContent>
           </Card>
@@ -402,11 +414,18 @@ export function Part1IndustrialChemistry({
               <CardTitle>4. Basic Industrial Processes</CardTitle>
               <CardDescription>
                 Industrial processes are divided into{" "}
-                <strong>Unit Operations</strong> (physical changes) and{" "}
-                <strong>Unit Processes</strong> (chemical transformations).
+                <InkHighlight type="underline">
+                  <strong>Unit Operations</strong>
+                </InkHighlight>{" "}
+                (physical changes) and{" "}
+                <InkHighlight type="box">
+                  <strong>Unit Processes</strong>
+                </InkHighlight>{" "}
+                (chemical transformations).
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex flex-col gap-5">
+              <UnitOpsVsProcessesSketch />
               <Tabs defaultValue="operations" className="flex flex-col gap-4">
                 <TabsList className="w-full justify-start overflow-x-auto">
                   <TabsTrigger value="operations">
@@ -645,6 +664,8 @@ export function Part1IndustrialChemistry({
                   </li>
                 </ol>
               </div>
+
+              <HaberBoschLoopSketch />
             </CardContent>
           </Card>
         </section>

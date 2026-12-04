@@ -1,5 +1,10 @@
 import * as React from "react";
-import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  CancelCircleIcon,
+  CheckmarkCircle02Icon,
+  RotateLeft01Icon,
+} from "@hugeicons/core-free-icons";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,7 +35,7 @@ interface QuickReviewQuizProps {
   questions: QuizQuestion[];
 }
 
-export function QuickReviewQuiz({
+export const QuickReviewQuiz = React.memo(function QuickReviewQuiz({
   title = "Quick Review Questions",
   questions,
 }: QuickReviewQuizProps) {
@@ -43,9 +48,9 @@ export function QuickReviewQuiz({
   const progressValue =
     questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
 
-  const handleReset = () => {
+  const handleReset = React.useCallback(() => {
     setAnswers({});
-  };
+  }, []);
 
   return (
     <Card>
@@ -63,7 +68,7 @@ export function QuickReviewQuiz({
             </Badge>
             {answeredCount > 0 ? (
               <Button variant="outline" size="sm" onClick={handleReset}>
-                <RotateCcw data-icon="inline-start" />
+                <HugeiconsIcon icon={RotateLeft01Icon} data-icon="inline-start" />
                 Reset
               </Button>
             ) : null}
@@ -125,9 +130,9 @@ export function QuickReviewQuiz({
               {isAnswered ? (
                 <Alert variant={isCorrect ? "default" : "destructive"}>
                   {isCorrect ? (
-                    <CheckCircle2 />
+                    <HugeiconsIcon icon={CheckmarkCircle02Icon} />
                   ) : (
-                    <XCircle />
+                    <HugeiconsIcon icon={CancelCircleIcon} />
                   )}
                   <AlertTitle>
                     {isCorrect ? "Correct!" : "Not quite right"}
@@ -143,4 +148,4 @@ export function QuickReviewQuiz({
       </CardContent>
     </Card>
   );
-}
+});

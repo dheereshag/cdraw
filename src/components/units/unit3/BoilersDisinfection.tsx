@@ -17,6 +17,7 @@ import { Separator } from "@/components/ui/separator";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
 import { AlertTriangle, Flame, ShieldCheck } from "lucide-react";
+import { BoilerScaleVsOzonationSketch } from "./Unit3Sketches";
 
 interface BoilersDisinfectionProps {
   visibleSections?: Set<string>;
@@ -103,6 +104,7 @@ export function BoilersDisinfection({
                   ]}
                   rows={SCALE_VS_SLUDGE_ROWS}
                 />
+                <BoilerScaleVsOzonationSketch />
               </div>
 
               <Separator />
@@ -275,6 +277,10 @@ export function BoilersDisinfection({
                   </li>
                 </ul>
               </div>
+
+              {!isVisible("boiler-feed-water") ? (
+                <BoilerScaleVsOzonationSketch />
+              ) : null}
             </CardContent>
           </Card>
         </section>

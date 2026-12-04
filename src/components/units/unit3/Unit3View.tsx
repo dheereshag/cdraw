@@ -51,19 +51,19 @@ export const UNIT_3_SECTIONS: TocSection[] = [
 
 const SECTION_SEARCH_INDEX: Record<string, string> = {
   "water-structure":
-    "structure physical properties water h2o polar hydrogen bonds molecular geometry 95.8 pm 104.45 isotopic forms protium deuterium tritium molar mass 18.0151 melting boiling point 0 100 maximum density 3.98 0.99701 vapour pressure 23.75 torr heat fusion vaporization formation entropy viscosity centipoise surface tension dynes",
+    "structure physical properties water h2o polar covalent hydrogen bonds solvent thermal unique molecular geometry 95.8 pm 104.45 isotopic forms protium deuterium tritium proton neutron molar mass 18.0151 melting boiling point 0 100 maximum density 3.98 0.99701 vapour pressure 23.75 torr heat fusion vaporization formation entropy viscosity centipoise surface tension dynes",
   "hard-soft-water":
-    "hard water soft water types hardness lather soap calcium ca2+ magnesium mg2+ mineral content residue spots taste drinking groundwater rainwater temporary carbonate bicarbonates ca(hco3)2 mg(hco3)2 boiling precipitation mg(oh)2 permanent non-carbonate chlorides sulphates nitrates washing soda",
+    "hard water soft water types hardness lather soap calcium ca2+ magnesium mg2+ mineral content residue spots taste drinking groundwater rainwater treated temporary carbonate bicarbonates ca(hco3)2 mg(hco3)2 boiling precipitation mg(oh)2 permanent non-carbonate chlorides sulphates nitrates washing soda lime-soda zeolite ion-exchange",
   "estimation-units":
-    "estimation units hardness soap titration edta principle ph 10 nh4cl nh4oh eriochrome black-t ebt wine-red metal-edta blue caco3 equivalents molecular weight 100 50 parts per million ppm mg/l degree french fr degree clark cl 70000 grain gallon meq/l milli-equivalents conversion",
+    "estimation units hardness soap titration edta principle ph 10 nh4cl nh4oh eriochrome black-t ebt wine-red metal-edta blue caco3 equivalents molecular weight 100 50 chemical equivalent parts per million ppm mg/l degree french fr degree clark cl 70000 grain gallon meq/l milli-equivalents conversion",
   "softening-methods":
-    "water softening methods lime-soda process cold hot ca(oh)2 na2co3 temperature reaction speed coagulants alum al2(so4)3 sodium aluminate filtration dissolved gases residual hardness 50-60 15-30 capacity equipment wood-fibre sand filter zeolite permutit boiling stone na2o al2o3 sio2 h2o na2ze natural natrolite synthetic porous gel regeneration nacl brine caze mgze turbidity mn2+ fe2+ mineral acids ion-exchange resin de-ionization demineralization cation amberlite ir-120 dowex-50 h+ anion amberlite-400 dowex-3 oh- naoh neutralization degasification high-pressure boilers",
+    "water softening methods lime-soda process cold hot ca(oh)2 na2co3 temperature reaction speed coagulants alum al2(so4)3 sodium aluminate filtration dissolved gases residual hardness 50-60 15-30 capacity equipment mixing settling wood-fibre superheated steam conical sedimentation sand filter economical alkaline sludge disposal skilled supervision zeolite permutit boiling stone na2o al2o3 sio2 h2o na2ze natural natrolite synthetic porous gel regeneration nacl brine caze mgze turbidity clogs mn2+ fe2+ mineral acids ion-exchange resin de-ionization deionization demineralization cation styrene-divinylbenzene amberlite ir-120 dowex-50 h+ dilute acid anion amine-formaldehyde quaternary ammonium amberlite-400 dowex-3 oh- naoh neutralization degasification degasifier vacuum high-pressure boilers",
   "boiler-feed-water":
-    "boiler feed water troubles turbidity oil dissolved salts gases o2 co2 caustic embrittlement scale sludge formation soft loose slimy hard sticky adherent cacl2 mgcl2 mgso4 mgco3 caso4 mg(oh)2 caco3 casio3 explosions boiler corrosion fe(oh)2 fe2o3 carbonic acid h2co3 hcl fecl2 continuous cycle",
+    "boiler feed water troubles turbidity oil dissolved salts gases o2 co2 caustic embrittlement evaporation scale sludge formation soft loose slimy hard sticky adherent cacl2 mgcl2 mgso4 mgco3 caso4 mg(oh)2 caco3 casio3 explosions boiler corrosion electrochemical ferrous ferric rust fe(oh)2 fe2o3 carbonic acid h2co3 hydrolysis hcl fecl2 continuous cycle",
   disinfection:
-    "disinfection removal microorganisms pathogens coagulation sedimentation filtration chlorination cl2 gas oxidizing enzyme hocl hcl ocl- ph-dependent bleaching powder ca(ocl)2 available chlorine ca(oh)2 ozonation o3 strongest oxidant electric arc venturi injector ozone contactor cell wall taste odor",
+    "disinfection removal microorganisms pathogens coagulation sedimentation filtration chlorination cl2 gas oxidizing enzyme hypochlorous hocl hcl ocl- ph-dependent bleaching powder ca(ocl)2 available chlorine ca(oh)2 ozonation o3 strongest oxidant electric arc oxygen radicals venturi injector ozone contactor cell wall germicidal bacteria viruses taste odor organic inorganic",
   "quick-review":
-    "quick review questions quiz permanent hardness ions chlorides sulphates zeolite process",
+    "quick review questions quiz permanent hardness ions bicarbonates chlorides sulphates zeolite process lime-soda ion-exchange edta",
 };
 
 const UNIT_3_QUIZ_QUESTIONS: QuizQuestion[] = [
@@ -144,16 +144,29 @@ function getMatchingSofteningTab(
 ): "lime-soda" | "zeolite" | "ion-exchange" {
   const q = query.trim().toLowerCase();
   if (!q) return "lime-soda";
-  if (q.includes("zeolite") || q.includes("permutit") || q.includes("brine")) {
+  if (
+    q.includes("zeolite") ||
+    q.includes("permutit") ||
+    q.includes("brine") ||
+    q.includes("natrolite") ||
+    q.includes("na2ze") ||
+    q.includes("boiling stone")
+  ) {
     return "zeolite";
   }
   if (
     q.includes("ion") ||
     q.includes("resin") ||
+    q.includes("cation") ||
+    q.includes("anion") ||
     q.includes("amberlite") ||
     q.includes("dowex") ||
     q.includes("demineral") ||
-    q.includes("degasif")
+    q.includes("de-ion") ||
+    q.includes("deion") ||
+    q.includes("degasif") ||
+    q.includes("naoh") ||
+    q.includes("vacuum")
   ) {
     return "ion-exchange";
   }
@@ -165,7 +178,8 @@ interface Unit3ViewProps {
 }
 
 export function Unit3View({ searchQuery = "" }: Unit3ViewProps) {
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const deferredQuery = React.useDeferredValue(searchQuery);
+  const normalizedQuery = deferredQuery.trim().toLowerCase();
 
   const visibleSections = React.useMemo(() => {
     if (!normalizedQuery) {
