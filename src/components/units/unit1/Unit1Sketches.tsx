@@ -318,33 +318,33 @@ function drawUnitOpsVsProcesses({
     ...drawArrow(gen, accentLine, 448, 148, 474, 148, 6),
 
     // Molecular bond breaking / forming box
-    gen.rectangle(482, 68, 180, 158, defaults({ fill: SKETCH_COLORS.paper })),
+    gen.rectangle(482, 68, 180, 162, defaults({ fill: SKETCH_COLORS.paper })),
     // N2 + 3H2 -> 2NH3 bond diagram
     // N≡N
-    gen.circle(512, 110, 14, sumi),
-    gen.circle(548, 110, 14, sumi),
-    gen.line(520, 106, 540, 106, sumi),
-    gen.line(520, 110, 540, 110, sumi),
-    gen.line(520, 114, 540, 114, sumi),
+    gen.circle(506, 110, 26, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.circle(546, 110, 26, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.line(520, 106, 532, 106, sumi),
+    gen.line(520, 110, 532, 110, sumi),
+    gen.line(520, 114, 532, 114, sumi),
     // Bond break slash
-    gen.line(526, 98, 534, 122, accentLine),
+    gen.line(523, 98, 529, 122, accentLine),
     // H-H
-    gen.circle(586, 110, 10, sumi),
-    gen.circle(614, 110, 10, sumi),
-    gen.line(592, 110, 608, 110, sumi),
-    gen.line(597, 100, 603, 120, accentLine),
+    gen.circle(590, 110, 22, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.circle(624, 110, 22, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.line(602, 110, 612, 110, sumi),
+    gen.line(604, 100, 610, 120, accentLine),
 
     // Arrow down to NH3
     ...drawArrow(gen, accentLine, 572, 130, 572, 152, 6),
 
     // NH3 molecule (new N-H bonds in vermillion)
-    gen.circle(572, 174, 14, accent),
-    gen.circle(544, 194, 10, sumi),
-    gen.circle(572, 202, 10, sumi),
-    gen.circle(600, 194, 10, sumi),
-    gen.line(564, 180, 550, 189, accentLine),
-    gen.line(572, 182, 572, 196, accentLine),
-    gen.line(580, 180, 594, 189, accentLine),
+    gen.circle(572, 172, 26, defaults({ stroke: SKETCH_COLORS.vermillion, fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid", roughness: 0.85, strokeWidth: 1.8 })),
+    gen.circle(540, 200, 22, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.circle(572, 208, 22, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.circle(604, 200, 22, defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", roughness: 0.85 })),
+    gen.line(562, 181, 549, 192, accentLine),
+    gen.line(572, 186, 572, 196, accentLine),
+    gen.line(582, 181, 595, 192, accentLine),
   ];
 }
 
@@ -410,31 +410,31 @@ export function UnitOpsVsProcessesSketch() {
           <text x="572" y="85" textAnchor="middle" fontSize="10" fontWeight="700">
             N₂ + 3H₂ → 2NH₃
           </text>
-          <text x="512" y="114" textAnchor="middle" fontSize="9" fontWeight="700">
+          <text x="506" y="110" textAnchor="middle" dominantBaseline="central" fontSize="10" fontWeight="700">
             N
           </text>
-          <text x="548" y="114" textAnchor="middle" fontSize="9" fontWeight="700">
+          <text x="546" y="110" textAnchor="middle" dominantBaseline="central" fontSize="10" fontWeight="700">
             N
           </text>
-          <text x="566" y="114" textAnchor="middle" fontSize="11" fontWeight="700">
+          <text x="569" y="110" textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="700">
             +
           </text>
-          <text x="586" y="113" textAnchor="middle" fontSize="8" fontWeight="700">
+          <text x="590" y="110" textAnchor="middle" dominantBaseline="central" fontSize="9.5" fontWeight="700">
             H
           </text>
-          <text x="614" y="113" textAnchor="middle" fontSize="8" fontWeight="700">
+          <text x="624" y="110" textAnchor="middle" dominantBaseline="central" fontSize="9.5" fontWeight="700">
             H
           </text>
-          <text x="572" y="177" textAnchor="middle" fontSize="9" fontWeight="700">
+          <text x="572" y="172" textAnchor="middle" dominantBaseline="central" fontSize="10" fontWeight="700">
             N
           </text>
-          <text x="544" y="197" textAnchor="middle" fontSize="8" fontWeight="700">
+          <text x="540" y="200" textAnchor="middle" dominantBaseline="central" fontSize="9.5" fontWeight="700">
             H
           </text>
-          <text x="572" y="205" textAnchor="middle" fontSize="8" fontWeight="700">
+          <text x="572" y="208" textAnchor="middle" dominantBaseline="central" fontSize="9.5" fontWeight="700">
             H
           </text>
-          <text x="600" y="197" textAnchor="middle" fontSize="8" fontWeight="700">
+          <text x="604" y="200" textAnchor="middle" dominantBaseline="central" fontSize="9.5" fontWeight="700">
             H
           </text>
           <text
@@ -861,10 +861,10 @@ const SYNFUELS_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [518, 92, 0.35],
-        [536, 95, 0.75],
-        [554, 100, 0.85],
-        [566, 104, 0.4],
+        [518, 96, 0.35],
+        [536, 100, 0.75],
+        [554, 105, 0.85],
+        [564, 108, 0.4],
       ],
       { size: 4.5 }
     ),
@@ -1107,10 +1107,10 @@ const GREEN_WHEEL_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [292, 134, 0.3],
-        [272, 120, 0.75],
-        [252, 108, 0.8],
-        [232, 98, 0.35],
+        [281, 121, 0.3],
+        [264, 113, 0.75],
+        [247, 105, 0.8],
+        [231, 98, 0.35],
       ],
       { size: 5 }
     ),
@@ -1121,23 +1121,23 @@ const GREEN_WHEEL_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [408, 134, 0.3],
-        [428, 120, 0.75],
-        [448, 108, 0.8],
-        [468, 98, 0.35],
+        [419, 121, 0.3],
+        [436, 113, 0.75],
+        [453, 105, 0.8],
+        [469, 98, 0.35],
       ],
       { size: 5 }
     ),
     fill: SKETCH_COLORS.vermillion,
     opacity: 0.85,
   },
-  // Vermillion brushed arc: Hub -> Bottom
+  // Vermillion brushed arc: Hub -> Bottom (parallel to arrow)
   {
     d: createBrushPath(
       [
-        [350, 216, 0.35],
-        [350, 224, 0.8],
-        [350, 232, 0.4],
+        [356, 222, 0.35],
+        [356, 230, 0.8],
+        [356, 237, 0.4],
       ],
       { size: 5 }
     ),
@@ -1148,10 +1148,10 @@ const GREEN_WHEEL_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [312, 181, 0.2],
-        [336, 184, 0.65],
-        [364, 183, 0.65],
-        [388, 180, 0.2],
+        [312, 175, 0.2],
+        [336, 178, 0.65],
+        [364, 177, 0.65],
+        [388, 174, 0.2],
       ],
       { size: 3.5 }
     ),
@@ -1166,11 +1166,6 @@ function drawGreenChemistryWheel({
   vermillion,
 }: SketchDrawContext): Drawable[] {
   const sumi = defaults();
-  const muted = defaults({
-    stroke: SKETCH_COLORS.sumiMuted,
-    strokeWidth: 1.1,
-    strokeLineDash: [5, 5],
-  });
   const accent = vermillion();
   const accentLine = defaults({
     stroke: SKETCH_COLORS.vermillion,
@@ -1178,24 +1173,21 @@ function drawGreenChemistryWheel({
   });
 
   return [
-    // Subtle outer connecting circle
-    gen.circle(350, 160, 250, muted),
-
     // Central Hub: Atom Economy & Waste Prevention
-    gen.circle(350, 152, 126, accent),
-    gen.circle(350, 152, 112, defaults({ fill: SKETCH_COLORS.paper })),
+    gen.circle(350, 146, 148, accent),
+    gen.circle(350, 146, 134, defaults({ fill: SKETCH_COLORS.paper })),
 
     // Pillar 1 (Top-Left): Safer Synthesis & Solvents
     gen.rectangle(20, 34, 206, 90, sumi),
     // Pillar 2 (Top-Right): Energy Efficiency & Catalysis
     gen.rectangle(474, 34, 206, 90, sumi),
     // Pillar 3 (Bottom-Center): Degradable & Inherently Safer
-    gen.rectangle(185, 234, 330, 72, sumi),
+    gen.rectangle(185, 242, 330, 68, sumi),
 
     // Arrows from Hub to Pillars
-    ...drawArrow(gen, accentLine, 294, 128, 226, 94, 7),
-    ...drawArrow(gen, accentLine, 406, 128, 474, 94, 7),
-    ...drawArrow(gen, accentLine, 350, 214, 350, 232, 7),
+    ...drawArrow(gen, accentLine, 283, 115, 228, 91, 7),
+    ...drawArrow(gen, accentLine, 417, 115, 472, 91, 7),
+    ...drawArrow(gen, accentLine, 350, 220, 350, 240, 7),
   ];
 }
 
@@ -1214,7 +1206,7 @@ export function GreenChemistryWheelSketch() {
           {/* Central Hub */}
           <text
             x="350"
-            y="142"
+            y="136"
             textAnchor="middle"
             fontSize="11.5"
             fontWeight="700"
@@ -1222,12 +1214,12 @@ export function GreenChemistryWheelSketch() {
           >
             Atom Economy
           </text>
-          <text x="350" y="158" textAnchor="middle" fontSize="11" fontWeight="700">
+          <text x="350" y="152" textAnchor="middle" fontSize="11" fontWeight="700">
             &amp; Waste Prevention
           </text>
           <text
             x="350"
-            y="173"
+            y="167"
             textAnchor="middle"
             fontSize="9.5"
             fill={SKETCH_COLORS.sumiMuted}
@@ -1271,15 +1263,15 @@ export function GreenChemistryWheelSketch() {
           </text>
 
           {/* Bottom Pillar */}
-          <text x="350" y="256" textAnchor="middle" fontSize="11" fontWeight="700">
+          <text x="350" y="261" textAnchor="middle" fontSize="11" fontWeight="700">
             Degradable &amp; Inherently Safer Design
           </text>
-          <text x="350" y="274" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+          <text x="350" y="279" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
             • Design for degradation (10) &amp; Real-time analysis (11)
           </text>
           <text
             x="350"
-            y="291"
+            y="296"
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="600"
@@ -1294,20 +1286,6 @@ export function GreenChemistryWheelSketch() {
 }
 
 const BIO_CCUS_BRUSH_PATHS: BrushPathItem[] = [
-  // Left: Vermillion circular CO2 fixation loop arc
-  {
-    d: createBrushPath(
-      [
-        [252, 144, 0.3],
-        [268, 174, 0.78],
-        [268, 198, 0.85],
-        [252, 224, 0.4],
-      ],
-      { size: 4.5 }
-    ),
-    fill: SKETCH_COLORS.vermillion,
-    opacity: 0.85,
-  },
   // Left: Sumi horizon/ground brush stroke
   {
     d: createBrushPath(
@@ -1327,8 +1305,9 @@ const BIO_CCUS_BRUSH_PATHS: BrushPathItem[] = [
     d: createBrushPath(
       [
         [494, 146, 0.4],
-        [534, 140, 0.7],
-        [558, 114, 0.6],
+        [530, 148, 0.6],
+        [556, 142, 0.7],
+        [566, 114, 0.6],
         [568, 76, 0.2],
       ],
       { size: 5 }

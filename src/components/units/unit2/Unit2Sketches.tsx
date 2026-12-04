@@ -202,7 +202,7 @@ export function NanomaterialDimensionsSketch() {
           <text x="92" y="38" textAnchor="middle" fontSize="15" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             0D
           </text>
-          <text x="92" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+          <text x="92" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
             All 3 dims 1–100 nm
           </text>
           <text x="92" y="206" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={SKETCH_COLORS.sumi}>
@@ -216,7 +216,7 @@ export function NanomaterialDimensionsSketch() {
           <text x="270" y="38" textAnchor="middle" fontSize="15" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             1D
           </text>
-          <text x="270" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+          <text x="270" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
             2 dims nano (1 &gt; 100 nm)
           </text>
           <text x="270" y="206" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={SKETCH_COLORS.sumi}>
@@ -230,7 +230,7 @@ export function NanomaterialDimensionsSketch() {
           <text x="448" y="38" textAnchor="middle" fontSize="15" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             2D
           </text>
-          <text x="448" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+          <text x="448" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
             1 dim nano (2 &gt; 100 nm)
           </text>
           <text x="448" y="206" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={SKETCH_COLORS.sumi}>
@@ -244,7 +244,7 @@ export function NanomaterialDimensionsSketch() {
           <text x="627" y="38" textAnchor="middle" fontSize="15" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             3D
           </text>
-          <text x="627" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+          <text x="627" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
             0 dims nano (all &gt; 100 nm)
           </text>
           <text x="627" y="206" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={SKETCH_COLORS.sumi}>
@@ -301,12 +301,12 @@ function drawPolymerArchitectures(ctx: SketchDrawContext) {
   // f >= 3: Polyfunctional cross-link hub
   const f3 = [
     ctx.gen.line(545, 66, 645, 66, ctx.defaults({ strokeWidth: 2 })),
-    ctx.gen.line(595, 42, 595, 90, ctx.defaults({ strokeWidth: 2 })),
+    ctx.gen.line(595, 48, 595, 84, ctx.defaults({ strokeWidth: 2 })),
     ctx.gen.circle(595, 66, 16, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
     ctx.gen.circle(545, 66, 9, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
     ctx.gen.circle(645, 66, 9, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
-    ctx.gen.circle(595, 42, 9, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
-    ctx.gen.circle(595, 90, 9, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.circle(595, 48, 9, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.circle(595, 84, 9, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
   ];
 
   // Horizontal divider
@@ -558,10 +558,10 @@ function drawThermoplasticVsThermoset(ctx: SketchDrawContext) {
   // Reversible heat pill
   const tpBadge = [
     ctx.gen.rectangle(
-      52,
-      202,
-      260,
-      44,
+      32,
+      200,
+      300,
+      48,
       ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid", stroke: SKETCH_COLORS.sumiMuted })
     ),
   ];
@@ -633,10 +633,10 @@ function drawThermoplasticVsThermoset(ctx: SketchDrawContext) {
   // Irreversible cure pill
   const tsBadge = [
     ctx.gen.rectangle(
-      408,
-      202,
-      260,
-      44,
+      388,
+      200,
+      300,
+      48,
       ctx.vermillion({ fillStyle: "solid" })
     ),
   ];
@@ -795,16 +795,16 @@ function drawCrystallinityAndPha(ctx: SketchDrawContext) {
   });
 
   const phaBoxes = [
-    ctx.gen.rectangle(372, 74, 140, 64, stepHighlight), // 1. Fermentation
-    ctx.gen.rectangle(546, 74, 140, 64, stepBox),       // 2. Cell Harvesting
-    ctx.gen.rectangle(546, 166, 140, 64, stepBox),      // 3. Polymer Extraction
-    ctx.gen.rectangle(372, 166, 140, 64, stepHighlight), // 4. Purification
+    ctx.gen.rectangle(370, 74, 144, 64, stepHighlight), // 1. Fermentation
+    ctx.gen.rectangle(544, 74, 144, 64, stepBox),       // 2. Cell Harvesting
+    ctx.gen.rectangle(544, 166, 144, 64, stepBox),      // 3. Polymer Extraction
+    ctx.gen.rectangle(370, 166, 144, 64, stepHighlight), // 4. Purification
   ];
 
   const phaArrows = [
-    ...drawArrow(ctx, 514, 106, 544, 106, SKETCH_COLORS.vermillion), // 1 -> 2
+    ...drawArrow(ctx, 516, 106, 542, 106, SKETCH_COLORS.vermillion), // 1 -> 2
     ...drawArrow(ctx, 616, 140, 616, 164, SKETCH_COLORS.vermillion), // 2 -> 3
-    ...drawArrow(ctx, 544, 198, 514, 198, SKETCH_COLORS.vermillion), // 3 -> 4
+    ...drawArrow(ctx, 542, 198, 516, 198, SKETCH_COLORS.vermillion), // 3 -> 4
   ];
 
   return [
@@ -919,14 +919,14 @@ const NANOELECTRONICS_BRUSH_PATHS: BrushPathItem[] = [
     fill: SKETCH_COLORS.vermillion,
     opacity: 0.92,
   },
-  // Sumi brush underline emphasizing ballistic channel flow
+  // Sumi brush underline emphasizing ballistic channel flow (stops before arrow)
   {
     d: createBrushPath(
       [
         [92, 162, 0.25],
         [140, 160, 0.65],
-        [210, 161, 0.7],
-        [272, 162, 0.2],
+        [195, 161, 0.7],
+        [242, 162, 0.2],
       ],
       { size: 3.4 }
     ),
@@ -937,11 +937,11 @@ const NANOELECTRONICS_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [512, 102, 0.3],
-        [538, 92, 0.8],
-        [564, 102, 0.7],
-        [572, 125, 0.55],
-        [564, 148, 0.3],
+        [504, 96, 0.3],
+        [538, 81, 0.8],
+        [572, 96, 0.7],
+        [582, 125, 0.55],
+        [572, 154, 0.3],
       ],
       { size: 4.2 }
     ),
@@ -953,8 +953,8 @@ const NANOELECTRONICS_BRUSH_PATHS: BrushPathItem[] = [
     d: createBrushPath(
       [
         [434, 116, 0.3],
-        [466, 104, 0.75],
-        [504, 118, 0.35],
+        [464, 104, 0.75],
+        [494, 118, 0.35],
       ],
       { size: 3.6 }
     ),
@@ -964,8 +964,8 @@ const NANOELECTRONICS_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [572, 118, 0.35],
-        [608, 104, 0.75],
+        [582, 118, 0.35],
+        [612, 104, 0.75],
         [640, 116, 0.3],
       ],
       { size: 3.6 }
@@ -1029,12 +1029,12 @@ function drawNanoelectronics(ctx: SketchDrawContext) {
     ctx.gen.circle(
       538,
       125,
-      58,
+      80,
       ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid", strokeWidth: 1.6 })
     ),
     // Gate coupling & electrode
-    ctx.gen.line(538, 155, 538, 170, barrierStyle),
-    ctx.gen.rectangle(500, 172, 76, 26, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.line(538, 165, 538, 176, barrierStyle),
+    ctx.gen.rectangle(492, 176, 92, 28, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
   ];
 
   return [...panels, ...ballistic, ...setDevice];
@@ -1091,7 +1091,7 @@ export function NanoelectronicsSketch() {
           <text x="538" y="129" textAnchor="middle" fontSize="10.5" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             e⁻ Island
           </text>
-          <text x="538" y="189" textAnchor="middle" fontSize="11" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+          <text x="538" y="194" textAnchor="middle" fontSize="11" fontWeight="700" fill={SKETCH_COLORS.sumi}>
             Gate (Vg)
           </text>
           <text x="538" y="222" textAnchor="middle" fontSize="10.5" fontWeight="600" fill={SKETCH_COLORS.vermillion}>
@@ -1293,19 +1293,6 @@ export function NanomedicineDeliverySketch() {
 /* -------------------------------------------------------------------------- */
 
 const NANOSENSOR_BRUSH_PATHS: BrushPathItem[] = [
-  // Sumi brush analyte binding flow into recognition layer
-  {
-    d: createBrushPath(
-      [
-        [152, 126, 0.3],
-        [182, 114, 0.7],
-        [214, 126, 0.45],
-      ],
-      { size: 3.6 }
-    ),
-    fill: SKETCH_COLORS.sumi,
-    opacity: 0.78,
-  },
   // Vermillion brush sharp electrical/optical transducer response peak
   {
     d: createBrushPath(

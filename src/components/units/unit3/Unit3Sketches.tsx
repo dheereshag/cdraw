@@ -653,20 +653,20 @@ function drawSofteningColumns(ctx: SketchDrawContext): Drawable[] {
     // Raw water inlet into Cation column
     ...drawArrow(ctx, 336, 42, 336, 72, { strokeWidth: 1.8 }),
     // Cation (H+) column
-    ctx.gen.rectangle(304, 74, 64, 124, ctx.defaults({ strokeWidth: 1.8 })),
+    ctx.gen.rectangle(300, 74, 72, 124, ctx.defaults({ strokeWidth: 1.8 })),
     ctx.gen.rectangle(
-      308,
+      304,
       92,
-      56,
+      64,
       90,
       ctx.vermillion({ fillStyle: "hachure", hachureGap: 7 })
     ),
     // Acid regen arrow into Cation column
     ...drawArrow(
       ctx,
-      274,
+      270,
       118,
-      304,
+      300,
       118,
       { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 },
       5
@@ -686,20 +686,20 @@ function drawSofteningColumns(ctx: SketchDrawContext): Drawable[] {
     ...drawArrow(ctx, 438, 56, 438, 72, { strokeWidth: 1.6 }, 6),
 
     // Anion (OH-) column
-    ctx.gen.rectangle(406, 74, 64, 124, ctx.defaults({ strokeWidth: 1.8 })),
+    ctx.gen.rectangle(402, 74, 72, 124, ctx.defaults({ strokeWidth: 1.8 })),
     ctx.gen.rectangle(
-      410,
+      406,
       92,
-      56,
+      64,
       90,
       ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "cross-hatch", hachureGap: 7 })
     ),
     // NaOH regen arrow into Anion column (above Anion->Degasifier pipe)
     ...drawArrow(
       ctx,
-      514,
+      516,
       110,
-      470,
+      474,
       110,
       { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 },
       5
@@ -856,12 +856,13 @@ export function SofteningColumnsSketch() {
             y={144}
             textAnchor="middle"
             fontWeight={700}
+            fontSize={9.5}
             fill={SKETCH_COLORS.vermillion}
           >
             (H⁺ Resin)
           </text>
           <text
-            x={300}
+            x={296}
             y={106}
             textAnchor="end"
             fontSize={9.5}
@@ -886,12 +887,13 @@ export function SofteningColumnsSketch() {
             y={144}
             textAnchor="middle"
             fontWeight={700}
+            fontSize={9.5}
             fill={SKETCH_COLORS.sumi}
           >
             (OH⁻ Resin)
           </text>
           <text
-            x={476}
+            x={480}
             y={98}
             fontSize={9.5}
             fontWeight={600}
@@ -1322,27 +1324,28 @@ const LIME_SODA_BRUSH_PATHS: BrushPathItem[] = [
     fill: SKETCH_COLORS.vermillion,
     opacity: 0.75,
   },
-  // Hot superheated steam plume (vermillion)
+  // Hot superheated steam plume (vermillion) — routed below "Reaction Tank" label
   {
     d: createBrushPath(
       [
-        [350, 144, 0.25],
-        [366, 122, 0.75],
-        [384, 100, 0.6],
-        [398, 82, 0.2],
+        [348, 124, 0.25],
+        [364, 144, 0.75],
+        [390, 152, 0.6],
+        [418, 142, 0.2],
       ],
       { size: 5 }
     ),
     fill: SKETCH_COLORS.vermillion,
     opacity: 0.7,
   },
-  // Hot conical sedimentation flow (sumi)
+  // Hot conical sedimentation flow (sumi) — routed below "Conical Settler" label
   {
     d: createBrushPath(
       [
         [434, 110, 0.3],
-        [474, 114, 0.75],
-        [491, 166, 0.5],
+        [458, 124, 0.75],
+        [482, 142, 0.6],
+        [491, 168, 0.4],
       ],
       { size: 4 }
     ),
@@ -1365,14 +1368,14 @@ function drawLimeSodaProcess(ctx: SketchDrawContext): Drawable[] {
     ctx.gen.rectangle(42, 78, 138, 138, ctx.defaults({ strokeWidth: 1.8 })),
     // Inner mixing chamber
     ctx.gen.rectangle(
-      76,
+      68,
       78,
-      70,
+      86,
       96,
       ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", strokeWidth: 1.6 })
     ),
     // Rotating stirrer shaft + paddles
-    ctx.gen.line(111, 66, 111, 154, ctx.defaults({ strokeWidth: 2 })),
+    ctx.gen.line(111, 66, 111, 148, ctx.defaults({ strokeWidth: 2 })),
     ctx.gen.line(91, 118, 131, 118, ctx.vermillion({ strokeWidth: 2 })),
     ctx.gen.line(91, 140, 131, 140, ctx.vermillion({ strokeWidth: 2 })),
     // Settling sludge particles
@@ -1469,11 +1472,11 @@ export function LimeSodaProcessSketch() {
             Raw Water + Lime + Soda + Alum
           </text>
           <text
-            x={111}
+            x={90}
             y={104}
             textAnchor="middle"
             fontWeight={700}
-            fontSize={10}
+            fontSize={9.5}
             fill={SKETCH_COLORS.sumi}
           >
             Stirrer
@@ -1665,10 +1668,10 @@ const BOILER_CORROSION_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [28, 208, 0.3],
-        [180, 206, 0.75],
-        [410, 209, 0.7],
-        [610, 206, 0.25],
+        [28, 199, 0.3],
+        [180, 198, 0.75],
+        [410, 200, 0.7],
+        [610, 198, 0.25],
       ],
       { size: 5 }
     ),
@@ -1706,9 +1709,9 @@ const BOILER_CORROSION_BRUSH_PATHS: BrushPathItem[] = [
     d: createBrushPath(
       [
         [478, 158, 0.3],
-        [518, 172, 0.8],
-        [558, 152, 0.7],
-        [548, 122, 0.35],
+        [518, 174, 0.8],
+        [556, 158, 0.7],
+        [548, 126, 0.35],
       ],
       { size: 4.2 }
     ),
@@ -1756,8 +1759,8 @@ function drawBoilerCorrosion(ctx: SketchDrawContext): Drawable[] {
     ),
 
     // --- ZONE 1: Dissolved O2 Rusting ---
-    ctx.gen.circle(86, 86, 12, ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid" })),
-    ctx.gen.circle(146, 92, 12, ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid" })),
+    ctx.gen.circle(86, 86, 26, ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid" })),
+    ctx.gen.circle(146, 92, 26, ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid" })),
     ...drawArrow(
       ctx,
       116,
@@ -1880,20 +1883,20 @@ export function BoilerCorrosionSketch() {
           </text>
           <text
             x={86}
-            y={90}
+            y={89}
             textAnchor="middle"
             fontWeight={700}
-            fontSize={9.5}
+            fontSize={9}
             fill={SKETCH_COLORS.sumi}
           >
             O₂
           </text>
           <text
             x={146}
-            y={96}
+            y={95}
             textAnchor="middle"
             fontWeight={700}
-            fontSize={9.5}
+            fontSize={9}
             fill={SKETCH_COLORS.sumi}
           >
             O₂
@@ -2000,7 +2003,7 @@ export function BoilerCorrosionSketch() {
           </text>
           <text
             x={518}
-            y={150}
+            y={142}
             textAnchor="middle"
             fontWeight={700}
             fontSize={9.5}
@@ -2053,10 +2056,10 @@ const CHLORINATION_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [394, 126, 0.3],
-        [436, 114, 0.85],
-        [486, 126, 0.75],
-        [534, 134, 0.3],
+        [396, 126, 0.3],
+        [436, 123, 0.85],
+        [482, 122, 0.75],
+        [526, 118, 0.3],
       ],
       { size: 5 }
     ),
@@ -2067,9 +2070,9 @@ const CHLORINATION_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [520, 120, 0.35],
-        [534, 134, 0.85],
-        [548, 148, 0.35],
+        [522, 106, 0.35],
+        [534, 118, 0.85],
+        [546, 130, 0.35],
       ],
       { size: 4 }
     ),
@@ -2079,9 +2082,9 @@ const CHLORINATION_BRUSH_PATHS: BrushPathItem[] = [
   {
     d: createBrushPath(
       [
-        [548, 120, 0.35],
-        [534, 134, 0.85],
-        [520, 148, 0.35],
+        [546, 106, 0.35],
+        [534, 118, 0.85],
+        [522, 130, 0.35],
       ],
       { size: 4 }
     ),
@@ -2140,7 +2143,7 @@ function drawChlorinationDisinfection(ctx: SketchDrawContext): Drawable[] {
       ctx,
       394,
       126,
-      454,
+      450,
       126,
       { stroke: SKETCH_COLORS.vermillion, strokeWidth: 2 },
       7
@@ -2149,15 +2152,15 @@ function drawChlorinationDisinfection(ctx: SketchDrawContext): Drawable[] {
     // Right: Microbe cell & enzyme target
     ctx.gen.ellipse(
       534,
-      130,
-      148,
-      98,
+      132,
+      156,
+      114,
       ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", strokeWidth: 2 })
     ),
     ctx.gen.circle(
       534,
-      134,
-      36,
+      118,
+      34,
       ctx.vermillion({ fillStyle: "dots", hachureGap: 6, strokeWidth: 1.6 })
     ),
   ];
@@ -2262,7 +2265,7 @@ export function ChlorinationDisinfectionSketch() {
           {/* Right Microbe */}
           <text
             x={534}
-            y={72}
+            y={66}
             textAnchor="middle"
             fontWeight={700}
             fontSize={11}
@@ -2272,7 +2275,7 @@ export function ChlorinationDisinfectionSketch() {
           </text>
           <text
             x={534}
-            y={166}
+            y={156}
             textAnchor="middle"
             fontWeight={700}
             fontSize={9.5}
@@ -2282,7 +2285,7 @@ export function ChlorinationDisinfectionSketch() {
           </text>
           <text
             x={534}
-            y={204}
+            y={208}
             textAnchor="middle"
             fontWeight={700}
             fontSize={10.5}
@@ -2292,7 +2295,7 @@ export function ChlorinationDisinfectionSketch() {
           </text>
           <text
             x={534}
-            y={220}
+            y={224}
             textAnchor="middle"
             fontSize={9.5}
             fill={SKETCH_COLORS.sumiMuted}
