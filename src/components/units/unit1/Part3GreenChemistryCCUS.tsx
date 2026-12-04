@@ -19,7 +19,10 @@ import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
 import { InkHighlight } from "@/components/study/SketchCanvas";
 import type { Unit1PartProps } from "./Part1IndustrialChemistry";
-import { CcusValueChainSketch } from "./Unit1Sketches";
+import {
+  CcusValueChainSketch,
+  GreenChemistryWheelSketch,
+} from "./Unit1Sketches";
 
 const GREEN_PRINCIPLES: {
   num: number;
@@ -258,13 +261,6 @@ export function Part3GreenChemistryCCUS({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-2">
-        <Badge variant="outline">Part III</Badge>
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Environmental, Green Chemistry &amp; CCUS
-        </h2>
-      </div>
-
       {showSec8 ? (
         <section id="sec-8-green-chemistry" className="scroll-mt-20">
           <Card>
@@ -304,6 +300,8 @@ export function Part3GreenChemistryCCUS({
                   ))}
                 </div>
               </div>
+
+              <GreenChemistryWheelSketch />
 
               <Separator />
 

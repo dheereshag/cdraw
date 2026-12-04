@@ -1,8 +1,10 @@
 import {
   SKETCH_COLORS,
   SketchFigure,
+  type BrushPathItem,
   type SketchDrawContext,
 } from "@/components/study/SketchCanvas";
+import { createBrushPath } from "@/components/study/SumiBrush";
 
 function drawArrow(
   ctx: SketchDrawContext,
@@ -888,6 +890,591 @@ export function CrystallinityAndPhaSketch() {
 
           <text x="529" y="251" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
             Microbes: Cupriavidus necator, Bacillus megaterium → PHB, PHBV
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. NanoelectronicsSketch                                                   */
+/* -------------------------------------------------------------------------- */
+
+const NANOELECTRONICS_BRUSH_PATHS: BrushPathItem[] = [
+  // Ballistic unscattered electron wave through CNT/Graphene channel
+  {
+    d: createBrushPath(
+      [
+        [82, 130, 0.35],
+        [114, 118, 0.75],
+        [148, 140, 0.85],
+        [182, 118, 0.85],
+        [216, 140, 0.85],
+        [250, 120, 0.75],
+        [280, 130, 0.3],
+      ],
+      { size: 4.8 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.92,
+  },
+  // Sumi brush underline emphasizing ballistic channel flow
+  {
+    d: createBrushPath(
+      [
+        [92, 162, 0.25],
+        [140, 160, 0.65],
+        [210, 161, 0.7],
+        [272, 162, 0.2],
+      ],
+      { size: 3.4 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.75,
+  },
+  // Coulomb blockade halo around SET quantum island
+  {
+    d: createBrushPath(
+      [
+        [512, 102, 0.3],
+        [538, 92, 0.8],
+        [564, 102, 0.7],
+        [572, 125, 0.55],
+        [564, 148, 0.3],
+      ],
+      { size: 4.2 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.88,
+  },
+  // Sumi brush single-electron tunneling hops (S -> Island -> D)
+  {
+    d: createBrushPath(
+      [
+        [434, 116, 0.3],
+        [466, 104, 0.75],
+        [504, 118, 0.35],
+      ],
+      { size: 3.6 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.85,
+  },
+  {
+    d: createBrushPath(
+      [
+        [572, 118, 0.35],
+        [608, 104, 0.75],
+        [640, 116, 0.3],
+      ],
+      { size: 3.6 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.85,
+  },
+];
+
+function drawNanoelectronics(ctx: SketchDrawContext) {
+  const panelStyle = ctx.defaults({
+    stroke: SKETCH_COLORS.sumiMuted,
+    strokeWidth: 1.1,
+    fill: SKETCH_COLORS.paper,
+    fillStyle: "solid",
+    roughness: 1.1,
+  });
+
+  const panels = [
+    ctx.gen.rectangle(16, 14, 332, 242, panelStyle),
+    ctx.gen.rectangle(372, 14, 332, 242, panelStyle),
+  ];
+
+  // Left: Ballistic transport (Source -> CNT/Graphene channel -> Drain)
+  const ballistic = [
+    ctx.gen.rectangle(36, 98, 42, 64, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.rectangle(286, 98, 42, 64, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.rectangle(
+      78,
+      110,
+      208,
+      40,
+      ctx.vermillion({ fillStyle: "hachure", hachureGap: 11, strokeWidth: 1.2 })
+    ),
+    ...drawArrow(ctx, 250, 162, 278, 162, SKETCH_COLORS.sumi),
+    ctx.gen.rectangle(
+      36,
+      186,
+      292,
+      52,
+      ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid", stroke: SKETCH_COLORS.sumiMuted })
+    ),
+  ];
+
+  // Right: Single-Electron Transistor (SET)
+  const barrierStyle = ctx.defaults({
+    stroke: SKETCH_COLORS.sumiMuted,
+    strokeWidth: 1.4,
+    strokeLineDash: [4, 3],
+  });
+
+  const setDevice = [
+    ctx.gen.rectangle(392, 98, 42, 54, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.rectangle(642, 98, 42, 54, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    // Tunnel barriers
+    ctx.gen.line(450, 96, 450, 154, barrierStyle),
+    ctx.gen.line(458, 96, 458, 154, barrierStyle),
+    ctx.gen.line(618, 96, 618, 154, barrierStyle),
+    ctx.gen.line(626, 96, 626, 154, barrierStyle),
+    // Coulomb blockade quantum island
+    ctx.gen.circle(
+      538,
+      125,
+      58,
+      ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid", strokeWidth: 1.6 })
+    ),
+    // Gate coupling & electrode
+    ctx.gen.line(538, 155, 538, 170, barrierStyle),
+    ctx.gen.rectangle(500, 172, 76, 26, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+  ];
+
+  return [...panels, ...ballistic, ...setDevice];
+}
+
+export function NanoelectronicsSketch() {
+  return (
+    <SketchFigure
+      title="Ballistic Electron Transport vs. Single-Electron Transistor (SET)"
+      caption="Unscattered wave propagation in CNT/graphene channels vs. quantized tunneling across a Coulomb blockade island"
+      width={720}
+      height={270}
+      seed={505}
+      draw={drawNanoelectronics}
+      brushPaths={NANOELECTRONICS_BRUSH_PATHS}
+      labels={
+        <g fontFamily="inherit">
+          {/* Left panel */}
+          <text x="182" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            Ballistic Electron Transport
+          </text>
+          <text x="182" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+            Unscattered wave in CNT / Graphene (&lt; 100 nm)
+          </text>
+          <text x="57" y="135" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            S
+          </text>
+          <text x="307" y="135" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            D
+          </text>
+          <text x="182" y="99" textAnchor="middle" fontSize="10" fontWeight="600" fill={SKETCH_COLORS.sumi}>
+            CNT / Graphene Channel
+          </text>
+          <text x="182" y="208" textAnchor="middle" fontSize="11" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Zero Scattering → Higher Speed, Low Resistance
+          </text>
+          <text x="182" y="226" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            CNT-FETs, Nanowire FETs, Quantum Dot QLEDs
+          </text>
+
+          {/* Right panel */}
+          <text x="538" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Single-Electron Transistor (SET)
+          </text>
+          <text x="538" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+            Coulomb blockade controls 1 e⁻ at a time
+          </text>
+          <text x="413" y="130" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            S
+          </text>
+          <text x="663" y="130" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            D
+          </text>
+          <text x="538" y="129" textAnchor="middle" fontSize="10.5" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            e⁻ Island
+          </text>
+          <text x="538" y="189" textAnchor="middle" fontSize="11" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Gate (Vg)
+          </text>
+          <text x="538" y="222" textAnchor="middle" fontSize="10.5" fontWeight="600" fill={SKETCH_COLORS.vermillion}>
+            Tunnel Barriers + Quantized Energy Levels
+          </text>
+          <text x="538" y="238" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Ultra-low-power circuits &amp; quantum computing
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. NanomedicineDeliverySketch                                              */
+/* -------------------------------------------------------------------------- */
+
+const NANOMEDICINE_BRUSH_PATHS: BrushPathItem[] = [
+  // Sumi brush wavy tumor cell membrane
+  {
+    d: createBrushPath(
+      [
+        [332, 198, 0.35],
+        [395, 190, 0.75],
+        [465, 202, 0.8],
+        [540, 192, 0.8],
+        [615, 202, 0.75],
+        [684, 194, 0.35],
+      ],
+      { size: 4.8 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.85,
+  },
+  // Vermillion brush EPR extravasation trajectory through leaky vessel gap
+  {
+    d: createBrushPath(
+      [
+        [372, 100, 0.3],
+        [435, 102, 0.7],
+        [476, 124, 0.85],
+        [522, 148, 0.75],
+        [570, 158, 0.35],
+      ],
+      { size: 4.0 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.82,
+  },
+  // Vermillion brush ligand strokes on docked nanocarrier
+  {
+    d: createBrushPath(
+      [
+        [594, 174, 0.45],
+        [594, 185, 0.85],
+        [594, 192, 0.35],
+      ],
+      { size: 4.4 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.95,
+  },
+  // Sumi brush accent ring on liposome bilayer
+  {
+    d: createBrushPath(
+      [
+        [62, 114, 0.25],
+        [92, 98, 0.7],
+        [122, 114, 0.65],
+        [126, 140, 0.25],
+      ],
+      { size: 3.5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.7,
+  },
+];
+
+function drawNanomedicineDelivery(ctx: SketchDrawContext) {
+  const panelStyle = ctx.defaults({
+    stroke: SKETCH_COLORS.sumiMuted,
+    strokeWidth: 1.1,
+    fill: SKETCH_COLORS.paper,
+    fillStyle: "solid",
+    roughness: 1.1,
+  });
+
+  const panels = [
+    ctx.gen.rectangle(16, 14, 276, 252, panelStyle),
+    ctx.gen.rectangle(312, 14, 392, 252, panelStyle),
+  ];
+
+  // Left: Liposome + Dendrimer/AuNP
+  const carriers = [
+    // Liposome bilayer
+    ctx.gen.circle(92, 132, 66, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.circle(92, 132, 40, ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid" })),
+    ctx.gen.circle(84, 126, 6, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
+    ctx.gen.circle(99, 136, 6, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
+    ctx.gen.circle(92, 142, 5, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
+    // AuNP / Dendrimer core + branches
+    ctx.gen.circle(218, 132, 42, ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "hachure", hachureGap: 6 })),
+    ctx.gen.line(218, 111, 218, 96, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 })),
+    ctx.gen.line(239, 132, 254, 132, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 })),
+    ctx.gen.line(197, 132, 182, 132, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 })),
+    ctx.gen.line(218, 153, 218, 168, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 })),
+  ];
+
+  // Right: Leaky blood vessel (Passive EPR) + Overexpressed tumor receptors (Active targeting)
+  const targeting = [
+    // Top vessel wall
+    ctx.gen.line(332, 84, 684, 84, ctx.defaults({ strokeWidth: 2 })),
+    // Bottom vessel wall with leaky EPR gap (448..504)
+    ctx.gen.line(332, 116, 448, 116, ctx.defaults({ strokeWidth: 2 })),
+    ctx.gen.line(504, 116, 684, 116, ctx.defaults({ strokeWidth: 2 })),
+    // Extravasating nanocarrier (EPR)
+    ctx.gen.circle(476, 136, 22, ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid" })),
+    // Docked active-targeting nanocarrier
+    ctx.gen.circle(594, 156, 30, ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid" })),
+    ctx.gen.circle(594, 156, 10, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
+    // Y-shaped tumor cell receptors
+    ctx.gen.line(594, 186, 594, 198, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 2 })),
+    ctx.gen.line(586, 179, 594, 186, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 2 })),
+    ctx.gen.line(602, 179, 594, 186, ctx.defaults({ stroke: SKETCH_COLORS.vermillion, strokeWidth: 2 })),
+    ctx.gen.line(396, 182, 396, 192, ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.6 })),
+    ctx.gen.line(390, 176, 396, 182, ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.6 })),
+    ctx.gen.line(402, 176, 396, 182, ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.6 })),
+    ctx.gen.line(652, 184, 652, 196, ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.6 })),
+    ctx.gen.line(646, 178, 652, 184, ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.6 })),
+    ctx.gen.line(658, 178, 652, 184, ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.6 })),
+  ];
+
+  return [...panels, ...carriers, ...targeting];
+}
+
+export function NanomedicineDeliverySketch() {
+  return (
+    <SketchFigure
+      title="Nanocarrier Drug Delivery: Passive (EPR) & Active Targeting"
+      caption="Liposomes, dendrimers, and AuNPs accumulate via leaky tumor vessels and bind overexpressed receptors"
+      width={720}
+      height={280}
+      seed={606}
+      draw={drawNanomedicineDelivery}
+      brushPaths={NANOMEDICINE_BRUSH_PATHS}
+      labels={
+        <g fontFamily="inherit">
+          {/* Left panel */}
+          <text x="154" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            Nanocarriers (1–100 nm)
+          </text>
+          <text x="154" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+            Encapsulate &amp; protect therapeutic payload
+          </text>
+          <text x="92" y="186" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Liposome
+          </text>
+          <text x="218" y="186" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Dendrimer / AuNP
+          </text>
+          <text x="154" y="226" textAnchor="middle" fontSize="10.5" fontWeight="600" fill={SKETCH_COLORS.vermillion}>
+            Example: Doxil (liposomal doxorubicin)
+          </text>
+          <text x="154" y="244" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Carries hydrophilic &amp; hydrophobic drugs
+          </text>
+
+          {/* Right panel */}
+          <text x="508" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Passive (EPR) + Active Targeting
+          </text>
+          <text x="508" y="55" textAnchor="middle" fontSize="10.5" fill={SKETCH_COLORS.sumiMuted}>
+            Leaky tumor vasculature + surface ligand–receptor binding
+          </text>
+          <text x="380" y="76" textAnchor="middle" fontSize="10.5" fontWeight="600" fill={SKETCH_COLORS.sumi}>
+            Blood Vessel
+          </text>
+          <text x="476" y="76" textAnchor="middle" fontSize="10" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            Leaky Gap (EPR)
+          </text>
+          <text x="594" y="132" textAnchor="middle" fontSize="10" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            Ligand–Receptor
+          </text>
+          <text x="508" y="222" textAnchor="middle" fontSize="11" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            Tumor Cell Membrane (Overexpressed Receptors)
+          </text>
+          <text x="508" y="242" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Targeted release minimizes healthy-tissue side effects
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. NanosensorTransductionSketch                                            */
+/* -------------------------------------------------------------------------- */
+
+const NANOSENSOR_BRUSH_PATHS: BrushPathItem[] = [
+  // Sumi brush analyte binding flow into recognition layer
+  {
+    d: createBrushPath(
+      [
+        [152, 126, 0.3],
+        [182, 114, 0.7],
+        [214, 126, 0.45],
+      ],
+      { size: 3.6 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.78,
+  },
+  // Vermillion brush sharp electrical/optical transducer response peak
+  {
+    d: createBrushPath(
+      [
+        [398, 152, 0.3],
+        [424, 150, 0.65],
+        [446, 98, 0.9],
+        [470, 148, 0.75],
+        [506, 148, 0.3],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.92,
+  },
+  // Sumi brush real-time IoT/AI readout trace on monitor
+  {
+    d: createBrushPath(
+      [
+        [578, 134, 0.3],
+        [598, 122, 0.7],
+        [618, 138, 0.75],
+        [638, 112, 0.85],
+        [658, 130, 0.7],
+        [678, 124, 0.3],
+      ],
+      { size: 3.4 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.85,
+  },
+];
+
+function drawNanosensorTransduction(ctx: SketchDrawContext) {
+  const panelStyle = ctx.defaults({
+    stroke: SKETCH_COLORS.sumiMuted,
+    strokeWidth: 1.1,
+    fill: SKETCH_COLORS.paper,
+    fillStyle: "solid",
+    roughness: 1.1,
+  });
+
+  const panels = [
+    ctx.gen.rectangle(16, 14, 150, 234, panelStyle),
+    ctx.gen.rectangle(194, 14, 154, 234, panelStyle),
+    ctx.gen.rectangle(376, 14, 154, 234, panelStyle),
+    ctx.gen.rectangle(558, 14, 146, 234, panelStyle),
+  ];
+
+  const arrows = [
+    ...drawArrow(ctx, 169, 126, 191, 126, SKETCH_COLORS.vermillion),
+    ...drawArrow(ctx, 351, 126, 373, 126, SKETCH_COLORS.vermillion),
+    ...drawArrow(ctx, 533, 126, 555, 126, SKETCH_COLORS.vermillion),
+  ];
+
+  // Stage 1: Target analytes
+  const analytes = [
+    ctx.gen.circle(64, 108, 22, ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid" })),
+    ctx.gen.circle(114, 118, 18, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.polygon(
+      [
+        [72, 144],
+        [92, 134],
+        [110, 148],
+        [98, 166],
+        [76, 164],
+      ],
+      ctx.vermillion({ fillStyle: "hachure", hachureGap: 6 })
+    ),
+  ];
+
+  // Stage 2: Recognition layer (CNT / Graphene / AuNP)
+  const recognition = [
+    ctx.gen.polygon(
+      [
+        [214, 144],
+        [240, 102],
+        [328, 102],
+        [302, 144],
+      ],
+      ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "hachure", hachureGap: 8 })
+    ),
+    ctx.gen.circle(254, 124, 12, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
+    ctx.gen.circle(288, 116, 10, ctx.vermillion({ fill: SKETCH_COLORS.vermillion, fillStyle: "solid" })),
+    ctx.gen.circle(276, 134, 10, ctx.vermillion({ fill: SKETCH_COLORS.vermillionSoft, fillStyle: "solid" })),
+  ];
+
+  // Stage 3: Electrical / Optical transducer axes
+  const transducer = [
+    ctx.gen.line(396, 92, 396, 162, ctx.defaults({ strokeWidth: 1.6 })),
+    ctx.gen.line(396, 162, 512, 162, ctx.defaults({ strokeWidth: 1.6 })),
+  ];
+
+  // Stage 4: IoT / AI readout monitor
+  const readout = [
+    ctx.gen.rectangle(574, 92, 114, 68, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid", strokeWidth: 1.6 })),
+    ctx.gen.line(631, 160, 631, 174, ctx.defaults({ strokeWidth: 1.8 })),
+    ctx.gen.line(608, 174, 654, 174, ctx.defaults({ strokeWidth: 1.8 })),
+  ];
+
+  return [...panels, ...arrows, ...analytes, ...recognition, ...transducer, ...readout];
+}
+
+export function NanosensorTransductionSketch() {
+  return (
+    <SketchFigure
+      title="Nanosensor Signal Transduction Pipeline"
+      caption="Target analyte binding on CNT/graphene/AuNP layers converted into electrical/optical signals for IoT/AI readout"
+      width={720}
+      height={265}
+      seed={707}
+      draw={drawNanosensorTransduction}
+      brushPaths={NANOSENSOR_BRUSH_PATHS}
+      labels={
+        <g fontFamily="inherit">
+          {/* Stage 1 */}
+          <text x="91" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            1. Target Analyte
+          </text>
+          <text x="91" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Chemical / Bio / Physical
+          </text>
+          <text x="91" y="204" textAnchor="middle" fontSize="11" fontWeight="600" fill={SKETCH_COLORS.sumi}>
+            CO₂, Glucose, DNA
+          </text>
+          <text x="91" y="222" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Strain, temp, antigens
+          </text>
+
+          {/* Stage 2 */}
+          <text x="271" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            2. Recognition
+          </text>
+          <text x="271" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            High surface-area layer
+          </text>
+          <text x="271" y="204" textAnchor="middle" fontSize="11" fontWeight="600" fill={SKETCH_COLORS.sumi}>
+            CNT / Graphene / AuNP
+          </text>
+          <text x="271" y="222" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            ZnO / TiO₂ nanostructures
+          </text>
+
+          {/* Stage 3 */}
+          <text x="453" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
+            3. Transducer
+          </text>
+          <text x="453" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Signal conversion
+          </text>
+          <text x="453" y="204" textAnchor="middle" fontSize="11" fontWeight="600" fill={SKETCH_COLORS.sumi}>
+            Electrical / Optical
+          </text>
+          <text x="453" y="222" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            ΔR, ΔI, or SPR color shift
+          </text>
+
+          {/* Stage 4 */}
+          <text x="631" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.sumi}>
+            4. IoT / AI Readout
+          </text>
+          <text x="631" y="55" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Real-time analytics
+          </text>
+          <text x="631" y="204" textAnchor="middle" fontSize="11" fontWeight="600" fill={SKETCH_COLORS.sumi}>
+            Wearables &amp; Diagnostics
+          </text>
+          <text x="631" y="222" textAnchor="middle" fontSize="10" fill={SKETCH_COLORS.sumiMuted}>
+            Rapid point-of-care alert
           </text>
         </g>
       }

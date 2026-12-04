@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Math } from "@/components/study/MathBlock";
 import {
   QuickReviewQuiz,
@@ -15,52 +14,42 @@ export const UNIT_1_SECTIONS: TocSection[] = [
   {
     id: "sec-1-fundamentals",
     title: "1. Fundamentals of Industrial Chemistry",
-    part: "Part I: Industrial Chemistry",
   },
   {
     id: "sec-2-terminologies",
     title: "2. Key Terminologies & Process Modes",
-    part: "Part I: Industrial Chemistry",
   },
   {
     id: "sec-3-integration",
     title: "3. Integration with Engineering Disciplines",
-    part: "Part I: Industrial Chemistry",
   },
   {
     id: "sec-4-processes",
     title: "4. Basic Industrial Processes",
-    part: "Part I: Industrial Chemistry",
   },
   {
     id: "sec-5-haber-bosch",
     title: "5. Case Study: Haber-Bosch Ammonia",
-    part: "Part I: Industrial Chemistry",
   },
   {
     id: "sec-6-fuels",
     title: "6. Classification of Fuels",
-    part: "Part II: Fuels & Energy",
   },
   {
     id: "sec-7-energy-sources",
     title: "7. Energy Sources: Renewable vs. Non-Renewable",
-    part: "Part II: Fuels & Energy",
   },
   {
     id: "sec-8-green-chemistry",
     title: "8. Environmental & Green Chemistry",
-    part: "Part III: Green Chemistry & CCUS",
   },
   {
     id: "sec-9-ccus",
     title: "9. Carbon Capture, Utilization & Storage (CCUS)",
-    part: "Part III: Green Chemistry & CCUS",
   },
   {
     id: "sec-10-quiz",
     title: "Quick Review Questions",
-    part: "Part IV: Review",
   },
 ];
 
@@ -268,7 +257,7 @@ export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
     }
     const matching = new Set<string>();
     for (const sec of UNIT_1_SECTIONS) {
-      const haystack = `${sec.title} ${sec.part ?? ""} ${
+      const haystack = `${sec.title} ${
         SECTION_KEYWORDS[sec.id] ?? ""
       }`.toLowerCase();
       if (haystack.includes(normalizedQuery)) {
@@ -307,12 +296,9 @@ export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
 
       {isSectionVisible("sec-10-quiz") ? (
         <section id="sec-10-quiz" className="scroll-mt-20 flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <Badge variant="outline">Part IV</Badge>
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-              Quick Review Questions
-            </h2>
-          </div>
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            Quick Review Questions
+          </h2>
           <QuickReviewQuiz
             title="Unit 1 Quick Review Quiz"
             questions={UNIT_1_QUIZ_QUESTIONS}

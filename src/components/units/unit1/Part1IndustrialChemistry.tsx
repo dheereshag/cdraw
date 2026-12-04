@@ -215,13 +215,6 @@ export function Part1IndustrialChemistry({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-2">
-        <Badge variant="outline">Part I</Badge>
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Industrial Chemistry &amp; Processes
-        </h2>
-      </div>
-
       {showSec1 ? (
         <section id="sec-1-fundamentals" className="scroll-mt-20">
           <Card>
@@ -427,7 +420,7 @@ export function Part1IndustrialChemistry({
             <CardContent className="flex flex-col gap-5">
               <UnitOpsVsProcessesSketch />
               <Tabs defaultValue="operations" className="flex flex-col gap-4">
-                <TabsList className="w-full justify-start overflow-x-auto">
+                <TabsList className="flex w-full flex-wrap justify-start">
                   <TabsTrigger value="operations">
                     A. Unit Operations (Physical)
                   </TabsTrigger>

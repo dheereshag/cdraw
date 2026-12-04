@@ -28,6 +28,12 @@ export interface SketchDrawContext {
   vermillion: (overrides?: Options) => Options;
 }
 
+export interface BrushPathItem {
+  d: string;
+  fill: string;
+  opacity?: number;
+}
+
 interface SketchFigureProps {
   title: string;
   caption?: string;
@@ -35,6 +41,7 @@ interface SketchFigureProps {
   height?: number;
   seed?: number;
   draw: (ctx: SketchDrawContext) => Drawable[];
+  brushPaths?: BrushPathItem[];
   labels?: React.ReactNode;
   className?: string;
 }
@@ -46,6 +53,7 @@ export const SketchFigure = React.memo(function SketchFigure({
   height = 240,
   seed = 42,
   draw,
+  brushPaths,
   labels,
   className,
 }: SketchFigureProps) {
@@ -106,6 +114,14 @@ export const SketchFigure = React.memo(function SketchFigure({
                 fill={p.fill ?? "none"}
                 strokeLinecap="round"
                 strokeLinejoin="round"
+              />
+            ))}
+            {brushPaths?.map((b, idx) => (
+              <path
+                key={`b-${idx}`}
+                d={b.d}
+                fill={b.fill}
+                opacity={b.opacity ?? 0.9}
               />
             ))}
             {labels}

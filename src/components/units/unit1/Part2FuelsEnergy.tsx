@@ -13,6 +13,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { Math } from "@/components/study/MathBlock";
 import type { Unit1PartProps } from "./Part1IndustrialChemistry";
+import {
+  BioCcusEnergySketch,
+  SynfuelsPathwaysSketch,
+} from "./Unit1Sketches";
 
 const ENERGY_COMPARISON_ROWS: React.ReactNode[][] = [
   [
@@ -69,13 +73,6 @@ export function Part2FuelsEnergy({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-2">
-        <Badge variant="outline">Part II</Badge>
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Fuels &amp; Energy
-        </h2>
-      </div>
-
       {showSec6 ? (
         <section id="sec-6-fuels" className="scroll-mt-20">
           <Card>
@@ -210,7 +207,7 @@ export function Part2FuelsEnergy({
                 </div>
 
                 <Tabs defaultValue="feedstock" className="flex flex-col gap-4">
-                  <TabsList className="w-full justify-start overflow-x-auto">
+                  <TabsList className="flex w-full flex-wrap justify-start">
                     <TabsTrigger value="feedstock">By Feedstock</TabsTrigger>
                     <TabsTrigger value="form">By Final Form</TabsTrigger>
                     <TabsTrigger value="method">
@@ -369,6 +366,7 @@ export function Part2FuelsEnergy({
                     </div>
                   </TabsContent>
                 </Tabs>
+                <SynfuelsPathwaysSketch />
               </div>
             </CardContent>
           </Card>
@@ -387,7 +385,7 @@ export function Part2FuelsEnergy({
                 the foundation of all engineering systems.
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex flex-col gap-5">
               <DataTable
                 columns={[
                   { header: "Aspect", className: "w-36" },
@@ -396,6 +394,7 @@ export function Part2FuelsEnergy({
                 ]}
                 rows={ENERGY_COMPARISON_ROWS}
               />
+              <BioCcusEnergySketch />
             </CardContent>
           </Card>
         </section>

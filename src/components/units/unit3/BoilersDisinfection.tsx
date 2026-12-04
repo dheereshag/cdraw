@@ -17,7 +17,11 @@ import { Separator } from "@/components/ui/separator";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
 import { AlertTriangle, Flame, ShieldCheck } from "lucide-react";
-import { BoilerScaleVsOzonationSketch } from "./Unit3Sketches";
+import {
+  BoilerCorrosionSketch,
+  BoilerScaleVsOzonationSketch,
+  ChlorinationDisinfectionSketch,
+} from "./Unit3Sketches";
 
 interface BoilersDisinfectionProps {
   visibleSections?: Set<string>;
@@ -175,6 +179,8 @@ export function BoilersDisinfection({
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
+
+                <BoilerCorrosionSketch />
               </div>
             </CardContent>
           </Card>
@@ -243,6 +249,8 @@ export function BoilersDisinfection({
                   tex="\text{Ca(OCl)}_2 + \text{H}_2\text{O} \rightarrow 2\text{HOCl} + \text{Ca(OH)}_2"
                 />
               </div>
+
+              <ChlorinationDisinfectionSketch />
 
               <div className="flex flex-col gap-3 rounded-lg border bg-muted/20 p-4">
                 <div className="flex items-center gap-2">

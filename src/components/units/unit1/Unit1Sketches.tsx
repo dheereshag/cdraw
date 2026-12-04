@@ -4,8 +4,10 @@ import type { RoughGenerator } from "roughjs/bin/generator";
 import {
   SKETCH_COLORS,
   SketchFigure,
+  type BrushPathItem,
   type SketchDrawContext,
 } from "@/components/study/SketchCanvas";
+import { createBrushPath } from "@/components/study/SumiBrush";
 
 function drawArrow(
   gen: RoughGenerator,
@@ -835,6 +837,720 @@ export function CcusValueChainSketch() {
             fill={SKETCH_COLORS.vermillion}
           >
             Saline Aquifer
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+const SYNFUELS_BRUSH_PATHS: BrushPathItem[] = [
+  {
+    d: createBrushPath(
+      [
+        [338, 108, 0.35],
+        [356, 104, 0.72],
+        [374, 98, 0.85],
+        [388, 92, 0.45],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  {
+    d: createBrushPath(
+      [
+        [518, 92, 0.35],
+        [536, 95, 0.75],
+        [554, 100, 0.85],
+        [566, 104, 0.4],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  {
+    d: createBrushPath(
+      [
+        [394, 276, 0.2],
+        [434, 274, 0.7],
+        [478, 276, 0.65],
+        [512, 275, 0.2],
+      ],
+      { size: 4 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.8,
+  },
+  {
+    d: createBrushPath(
+      [
+        [20, 34, 0.25],
+        [180, 32, 0.6],
+        [420, 34, 0.55],
+        [695, 33, 0.2],
+      ],
+      { size: 3.5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.35,
+  },
+];
+
+function drawSynfuelsPathways({
+  gen,
+  defaults,
+  vermillion,
+}: SketchDrawContext): Drawable[] {
+  const sumi = defaults();
+  const muted = defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.2 });
+  const accent = vermillion();
+  const accentLine = defaults({
+    stroke: SKETCH_COLORS.vermillion,
+    strokeWidth: 1.8,
+  });
+
+  return [
+    // Col 1: Feedstocks
+    gen.rectangle(20, 48, 126, 44, defaults({ fill: SKETCH_COLORS.paper })),
+    gen.rectangle(20, 104, 126, 44, defaults({ fill: SKETCH_COLORS.paper })),
+    gen.rectangle(20, 160, 126, 44, defaults({ fill: SKETCH_COLORS.paper })),
+    gen.rectangle(20, 216, 126, 44, defaults({ fill: SKETCH_COLORS.paper })),
+
+    // Arrows Col 1 -> Col 2
+    ...drawArrow(gen, sumi, 148, 70, 196, 94, 6),
+    ...drawArrow(gen, sumi, 148, 126, 196, 114, 6),
+    ...drawArrow(gen, sumi, 148, 178, 196, 134, 6),
+    ...drawArrow(gen, muted, 148, 190, 196, 206, 6),
+    ...drawArrow(gen, sumi, 148, 238, 196, 228, 6),
+
+    // Col 2: Intermediates
+    gen.rectangle(200, 72, 136, 76, sumi),
+    gen.rectangle(200, 184, 136, 72, sumi),
+
+    // Arrows Col 2 -> Col 3
+    ...drawArrow(gen, accentLine, 338, 96, 386, 88, 7),
+    ...drawArrow(gen, sumi, 338, 126, 386, 162, 6),
+    ...drawArrow(gen, sumi, 338, 214, 386, 180, 6),
+    ...drawArrow(gen, muted, 338, 236, 386, 242, 6),
+
+    // Col 3: Catalytic Synthesis
+    gen.rectangle(390, 56, 126, 64, accent),
+    gen.rectangle(390, 136, 126, 62, sumi),
+    gen.rectangle(390, 212, 126, 58, accent),
+
+    // Arrows Col 3 -> Col 4
+    ...drawArrow(gen, accentLine, 518, 88, 564, 102, 7),
+    ...drawArrow(gen, sumi, 518, 164, 564, 126, 6),
+    ...drawArrow(gen, accentLine, 518, 236, 564, 142, 6),
+    ...drawArrow(gen, sumi, 518, 106, 564, 196, 6),
+    ...drawArrow(gen, sumi, 518, 248, 564, 224, 6),
+
+    // Col 4: Final Synfuels
+    gen.rectangle(568, 60, 132, 88, defaults({ fill: SKETCH_COLORS.paper })),
+    gen.rectangle(568, 168, 132, 86, defaults({ fill: SKETCH_COLORS.paper })),
+  ];
+}
+
+export function SynfuelsPathwaysSketch() {
+  return (
+    <SketchFigure
+      title="Synthetic Fuels (Synfuels) Production Pathways"
+      caption="Thermochemical & electrochemical conversion of non-crude feedstocks into liquid and gaseous synfuels"
+      width={720}
+      height={292}
+      seed={67}
+      draw={drawSynfuelsPathways}
+      brushPaths={SYNFUELS_BRUSH_PATHS}
+      labels={
+        <g fontFamily="var(--font-sans)" fill={SKETCH_COLORS.sumi}>
+          {/* Column headers */}
+          <text x="83" y="24" textAnchor="middle" fontSize="11" fontWeight="700">
+            1. Feedstocks
+          </text>
+          <text x="268" y="24" textAnchor="middle" fontSize="11" fontWeight="700">
+            2. Intermediate
+          </text>
+          <text x="453" y="24" textAnchor="middle" fontSize="11" fontWeight="700">
+            3. Synthesis
+          </text>
+          <text x="634" y="24" textAnchor="middle" fontSize="11" fontWeight="700">
+            4. Final Synfuels
+          </text>
+
+          {/* Feedstocks */}
+          <text x="83" y="68" textAnchor="middle" fontSize="10.5" fontWeight="600">
+            Coal (CTL)
+          </text>
+          <text x="83" y="83" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Gasification
+          </text>
+          <text x="83" y="124" textAnchor="middle" fontSize="10.5" fontWeight="600">
+            Natural Gas (GTL)
+          </text>
+          <text x="83" y="139" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Steam Reforming
+          </text>
+          <text x="83" y="180" textAnchor="middle" fontSize="10.5" fontWeight="600">
+            Biomass (BTL)
+          </text>
+          <text x="83" y="195" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Wood / Algae
+          </text>
+          <text x="83" y="236" textAnchor="middle" fontSize="10.5" fontWeight="600">
+            Plastics / MSW
+          </text>
+          <text x="83" y="251" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Waste-to-Fuel
+          </text>
+
+          {/* Intermediates */}
+          <text x="268" y="102" textAnchor="middle" fontSize="11" fontWeight="700">
+            Syngas
+          </text>
+          <text
+            x="268"
+            y="119"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            (CO + H₂)
+          </text>
+          <text x="268" y="136" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Gasification / Reforming
+          </text>
+
+          <text x="268" y="214" textAnchor="middle" fontSize="11" fontWeight="700">
+            Pyrolysis
+          </text>
+          <text x="268" y="231" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            Bio-oil / Syncrude
+          </text>
+          <text x="268" y="245" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Thermal decomposition
+          </text>
+
+          {/* Catalytic Synthesis */}
+          <text
+            x="453"
+            y="82"
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="700"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Fischer-Tropsch
+          </text>
+          <text x="453" y="98" textAnchor="middle" fontSize="9.5">
+            (FT) Hydrocarbons
+          </text>
+
+          <text x="453" y="162" textAnchor="middle" fontSize="10.5" fontWeight="700">
+            MTG Process
+          </text>
+          <text x="453" y="178" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            Methanol → Gasoline
+          </text>
+
+          <text
+            x="453"
+            y="236"
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="700"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            E-Fuels
+          </text>
+          <text x="453" y="252" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Renewable e⁻ + CO₂ + H₂O
+          </text>
+
+          {/* Final Synfuels */}
+          <text x="634" y="84" textAnchor="middle" fontSize="11" fontWeight="700">
+            Liquid Synfuels
+          </text>
+          <text x="634" y="102" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Diesel &amp; Jet Fuel
+          </text>
+          <text x="634" y="117" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Gasoline &amp; Methanol
+          </text>
+          <text x="634" y="132" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Synthetic Kerosene
+          </text>
+
+          <text x="634" y="192" textAnchor="middle" fontSize="11" fontWeight="700">
+            Gaseous Synfuels
+          </text>
+          <text x="634" y="210" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Synthetic Natural Gas
+          </text>
+          <text x="634" y="225" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Green H₂ &amp; Syngas
+          </text>
+          <text x="634" y="240" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Carbon-Neutral Fuels
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+const GREEN_WHEEL_BRUSH_PATHS: BrushPathItem[] = [
+  // Vermillion brushed arc: Hub -> Top-Left
+  {
+    d: createBrushPath(
+      [
+        [292, 134, 0.3],
+        [272, 120, 0.75],
+        [252, 108, 0.8],
+        [232, 98, 0.35],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  // Vermillion brushed arc: Hub -> Top-Right
+  {
+    d: createBrushPath(
+      [
+        [408, 134, 0.3],
+        [428, 120, 0.75],
+        [448, 108, 0.8],
+        [468, 98, 0.35],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  // Vermillion brushed arc: Hub -> Bottom
+  {
+    d: createBrushPath(
+      [
+        [350, 216, 0.35],
+        [350, 224, 0.8],
+        [350, 232, 0.4],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  // Sumi brushed ring accent under hub title
+  {
+    d: createBrushPath(
+      [
+        [312, 181, 0.2],
+        [336, 184, 0.65],
+        [364, 183, 0.65],
+        [388, 180, 0.2],
+      ],
+      { size: 3.5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.55,
+  },
+];
+
+function drawGreenChemistryWheel({
+  gen,
+  defaults,
+  vermillion,
+}: SketchDrawContext): Drawable[] {
+  const sumi = defaults();
+  const muted = defaults({
+    stroke: SKETCH_COLORS.sumiMuted,
+    strokeWidth: 1.1,
+    strokeLineDash: [5, 5],
+  });
+  const accent = vermillion();
+  const accentLine = defaults({
+    stroke: SKETCH_COLORS.vermillion,
+    strokeWidth: 1.8,
+  });
+
+  return [
+    // Subtle outer connecting circle
+    gen.circle(350, 160, 250, muted),
+
+    // Central Hub: Atom Economy & Waste Prevention
+    gen.circle(350, 152, 126, accent),
+    gen.circle(350, 152, 112, defaults({ fill: SKETCH_COLORS.paper })),
+
+    // Pillar 1 (Top-Left): Safer Synthesis & Solvents
+    gen.rectangle(20, 34, 206, 90, sumi),
+    // Pillar 2 (Top-Right): Energy Efficiency & Catalysis
+    gen.rectangle(474, 34, 206, 90, sumi),
+    // Pillar 3 (Bottom-Center): Degradable & Inherently Safer
+    gen.rectangle(185, 234, 330, 72, sumi),
+
+    // Arrows from Hub to Pillars
+    ...drawArrow(gen, accentLine, 294, 128, 226, 94, 7),
+    ...drawArrow(gen, accentLine, 406, 128, 474, 94, 7),
+    ...drawArrow(gen, accentLine, 350, 214, 350, 232, 7),
+  ];
+}
+
+export function GreenChemistryWheelSketch() {
+  return (
+    <SketchFigure
+      title="The 12 Principles of Green Chemistry: Core Pillars"
+      caption="Atom economy and waste prevention at the center, linked to safer synthesis, catalysis, and benign design"
+      width={700}
+      height={320}
+      seed={79}
+      draw={drawGreenChemistryWheel}
+      brushPaths={GREEN_WHEEL_BRUSH_PATHS}
+      labels={
+        <g fontFamily="var(--font-sans)" fill={SKETCH_COLORS.sumi}>
+          {/* Central Hub */}
+          <text
+            x="350"
+            y="142"
+            textAnchor="middle"
+            fontSize="11.5"
+            fontWeight="700"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Atom Economy
+          </text>
+          <text x="350" y="158" textAnchor="middle" fontSize="11" fontWeight="700">
+            &amp; Waste Prevention
+          </text>
+          <text
+            x="350"
+            y="173"
+            textAnchor="middle"
+            fontSize="9.5"
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Principles 1 &amp; 2
+          </text>
+
+          {/* Top-Left Pillar */}
+          <text x="123" y="56" textAnchor="middle" fontSize="11" fontWeight="700">
+            Safer Synthesis &amp; Solvents
+          </text>
+          <text x="123" y="75" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Less hazardous synthesis (3)
+          </text>
+          <text x="123" y="91" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Safer chemicals &amp; solvents (4, 5)
+          </text>
+          <text
+            x="123"
+            y="108"
+            textAnchor="middle"
+            fontSize="9.5"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            e.g., Supercritical CO₂
+          </text>
+
+          {/* Top-Right Pillar */}
+          <text x="577" y="56" textAnchor="middle" fontSize="11" fontWeight="700">
+            Energy Efficiency &amp; Catalysis
+          </text>
+          <text x="577" y="75" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Design for energy efficiency (6)
+          </text>
+          <text x="577" y="91" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Renewable feedstocks (7)
+          </text>
+          <text x="577" y="107" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            • Reduce derivatives &amp; catalysis (8, 9)
+          </text>
+
+          {/* Bottom Pillar */}
+          <text x="350" y="256" textAnchor="middle" fontSize="11" fontWeight="700">
+            Degradable &amp; Inherently Safer Design
+          </text>
+          <text x="350" y="274" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            • Design for degradation (10) &amp; Real-time analysis (11)
+          </text>
+          <text
+            x="350"
+            y="291"
+            textAnchor="middle"
+            fontSize="9.5"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            • Inherently safer chemistry for accident prevention (12)
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+const BIO_CCUS_BRUSH_PATHS: BrushPathItem[] = [
+  // Left: Vermillion circular CO2 fixation loop arc
+  {
+    d: createBrushPath(
+      [
+        [252, 144, 0.3],
+        [268, 174, 0.78],
+        [268, 198, 0.85],
+        [252, 224, 0.4],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  // Left: Sumi horizon/ground brush stroke
+  {
+    d: createBrushPath(
+      [
+        [28, 258, 0.25],
+        [120, 256, 0.65],
+        [240, 258, 0.6],
+        [332, 257, 0.2],
+      ],
+      { size: 3.5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.45,
+  },
+  // Right: Sumi rising exhaust plume (arcs into gap right of reserve tank)
+  {
+    d: createBrushPath(
+      [
+        [494, 146, 0.4],
+        [534, 140, 0.7],
+        [558, 114, 0.6],
+        [568, 76, 0.2],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.4,
+  },
+  // Right: Vermillion depletion warning underline
+  {
+    d: createBrushPath(
+      [
+        [596, 186, 0.35],
+        [637, 190, 0.85],
+        [678, 186, 0.35],
+      ],
+      { size: 4 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+];
+
+function drawBioCcusEnergy({
+  gen,
+  defaults,
+  vermillion,
+}: SketchDrawContext): Drawable[] {
+  const sumi = defaults();
+  const muted = defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.2 });
+  const accent = vermillion();
+  const accentLine = defaults({
+    stroke: SKETCH_COLORS.vermillion,
+    strokeWidth: 1.8,
+  });
+
+  return [
+    // Center divider
+    gen.line(360, 20, 360, 272, {
+      ...muted,
+      strokeLineDash: [5, 5],
+    }),
+
+    // === LEFT: RENEWABLE + ALGAE BIO-CCUS LOOP ===
+    // Sun icon
+    gen.circle(68, 72, 28, accent),
+    // Wind turbine mast + blades
+    gen.line(134, 64, 134, 118, sumi),
+    gen.line(134, 64, 118, 50, sumi),
+    gen.line(134, 64, 150, 50, sumi),
+    gen.line(134, 64, 134, 86, sumi),
+
+    // Renewable energy arrow into Bio-CCUS
+    ...drawArrow(gen, sumi, 104, 118, 132, 146, 6),
+
+    // Algae Bio-CCUS Photobioreactor box
+    gen.rectangle(94, 150, 148, 82, accent),
+    gen.rectangle(104, 162, 128, 58, defaults({ fill: SKETCH_COLORS.paper })),
+
+    // Closed CO2 fixation loop arrows
+    ...drawArrow(gen, accentLine, 244, 168, 286, 168, 6),
+    ...drawArrow(gen, accentLine, 286, 212, 244, 212, 6),
+
+    // === RIGHT: FINITE FOSSIL FUEL DEPLETION ===
+    // Underground reserve tank (coal/oil/gas)
+    gen.rectangle(392, 62, 156, 72, sumi),
+    gen.rectangle(
+      396,
+      104,
+      148,
+      26,
+      defaults({
+        fill: SKETCH_COLORS.cream,
+        fillStyle: "hachure",
+        hachureGap: 6,
+        strokeWidth: 0.9,
+      })
+    ),
+
+    // One-way extraction arrow down to Combustion Plant
+    ...drawArrow(gen, sumi, 470, 136, 470, 172, 7),
+
+    // Thermal Combustion Plant
+    gen.rectangle(402, 176, 136, 74, sumi),
+    gen.rectangle(482, 148, 16, 28, sumi),
+
+    // Depletion gauge box
+    gen.rectangle(578, 122, 118, 104, defaults({ fill: SKETCH_COLORS.paper })),
+  ];
+}
+
+export function BioCcusEnergySketch() {
+  return (
+    <SketchFigure
+      title="Renewable Bio-CCUS Loop vs. Finite Fossil Fuel Depletion"
+      caption="Circular solar/wind + algae CO₂ fixation vs. one-way extraction and depletion of fossil reserves"
+      width={720}
+      height={288}
+      seed={91}
+      draw={drawBioCcusEnergy}
+      brushPaths={BIO_CCUS_BRUSH_PATHS}
+      labels={
+        <g fontFamily="var(--font-sans)" fill={SKETCH_COLORS.sumi}>
+          {/* Left Header */}
+          <text x="180" y="26" textAnchor="middle" fontSize="12.5" fontWeight="700">
+            Renewable + Algae Bio-CCUS
+          </text>
+          <text
+            x="100"
+            y="44"
+            textAnchor="middle"
+            fontSize="9.5"
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Solar &amp; Wind (Inexhaustible)
+          </text>
+
+          <text
+            x="168"
+            y="182"
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="700"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Algae Bio-CCUS
+          </text>
+          <text x="168" y="198" textAnchor="middle" fontSize="9.5">
+            CO₂ Fixation → Biomass
+          </text>
+          <text
+            x="168"
+            y="212"
+            textAnchor="middle"
+            fontSize="9"
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Biofuels &amp; Green H₂
+          </text>
+
+          <text
+            x="294"
+            y="156"
+            textAnchor="middle"
+            fontSize="9.5"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Clean Use
+          </text>
+          <text
+            x="296"
+            y="228"
+            textAnchor="middle"
+            fontSize="9.5"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            CO₂ Loop
+          </text>
+          <text
+            x="180"
+            y="274"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Sustainable &amp; Carbon-Neutral Cycle
+          </text>
+
+          {/* Right Header */}
+          <text x="540" y="26" textAnchor="middle" fontSize="12.5" fontWeight="700">
+            Non-Renewable Fossil Depletion
+          </text>
+
+          <text x="470" y="82" textAnchor="middle" fontSize="10.5" fontWeight="700">
+            Finite Fossil Reserves
+          </text>
+          <text x="470" y="98" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            Coal, Petroleum, Gas
+          </text>
+          <text x="470" y="122" textAnchor="middle" fontSize="9" fill={SKETCH_COLORS.sumiMuted}>
+            Depleting stock
+          </text>
+
+          <text x="470" y="206" textAnchor="middle" fontSize="10.5" fontWeight="700">
+            Combustion Plant
+          </text>
+          <text x="470" y="224" textAnchor="middle" fontSize="9.5" fill={SKETCH_COLORS.sumiMuted}>
+            One-way CO₂ + SOₓ
+          </text>
+
+          <text x="637" y="144" textAnchor="middle" fontSize="10" fontWeight="700">
+            Linear Path
+          </text>
+          <text
+            x="637"
+            y="176"
+            textAnchor="middle"
+            fontSize="9.5"
+            fontWeight="600"
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Exhaustion
+          </text>
+          <text
+            x="637"
+            y="212"
+            textAnchor="middle"
+            fontSize="9"
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            High Emissions
+          </text>
+          <text
+            x="540"
+            y="274"
+            textAnchor="middle"
+            fontSize="10"
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Unsustainable Extraction &amp; Emissions
           </text>
         </g>
       }

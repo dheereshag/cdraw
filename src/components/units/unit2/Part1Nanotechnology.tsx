@@ -17,7 +17,12 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
-import { NanomaterialDimensionsSketch } from "./Unit2Sketches";
+import {
+  NanoelectronicsSketch,
+  NanomaterialDimensionsSketch,
+  NanomedicineDeliverySketch,
+  NanosensorTransductionSketch,
+} from "./Unit2Sketches";
 
 interface Part1NanotechnologyProps {
   searchQuery?: string;
@@ -162,13 +167,13 @@ const NANO_PROPERTIES = [
 
 export const PART1_SECTION_KEYWORDS = {
   fundamentals:
-    "part i nanotechnology 1 fundamentals nanoscale 1-100 1–100 nm scale reference 10^-9 0.000000001 surface area volume ratio adsorption reactivity mechanical strength quantum effects tunneling confinement discrete energy levels size-dependent melting point solubility conductivity color self-assembly molecular precision nanofabrication",
+    "nanotechnology 1 fundamentals nanoscale 1-100 1–100 nm scale reference 10^-9 0.000000001 surface area volume ratio adsorption reactivity mechanical strength quantum effects tunneling confinement discrete energy levels size-dependent melting point solubility conductivity color self-assembly molecular precision nanofabrication",
   classification:
-    "part i nanotechnology 2 classification nanomaterials dimensions 0d 1d 2d 3d point-like needle wire plate sheet bulk graphene nanosheets nanofilms nanolayers mxenes h-bn tmds mofs dendrimers colloids fullerenes buckyballs c60 carbon nanotubes swcnts mwcnts nanodiamonds pure metal au ag pt cu metal oxide monps titanium dioxide tio2 zinc oxide zno iron oxides fe2o3 fe3o4 copper oxides cuo cu2o silver oxide ag2o aluminum oxide al2o3 cerium oxide ceo2 metal-doped metal-organic frameworks composites organic polymeric nanospheres nanocapsules polymeric micelles quantum dots",
+    "nanotechnology 2 classification nanomaterials dimensions 0d 1d 2d 3d point-like needle wire plate sheet bulk graphene nanosheets nanofilms nanolayers mxenes h-bn tmds mofs dendrimers colloids fullerenes buckyballs c60 carbon nanotubes swcnts mwcnts nanodiamonds pure metal au ag pt cu metal oxide monps titanium dioxide tio2 zinc oxide zno iron oxides fe2o3 fe3o4 copper oxides cuo cu2o silver oxide ag2o aluminum oxide al2o3 cerium oxide ceo2 metal-doped metal-organic frameworks composites organic polymeric nanospheres nanocapsules polymeric micelles quantum dots",
   properties:
-    "part i nanotechnology 3 properties nano-scale mechanical tensile strength hardness flexibility adhesion elastic modulus cnts electrical electronic barium titanate bt perovskite piezoelectric optical light absorption scattering emission beer-lambert surface plasmon resonance quantum dots thermal conductors insulators graphene sio2 polycarbonate magnetic superparamagnetism mri chemical surface energy catalytic adsorption",
+    "nanotechnology 3 properties nano-scale mechanical tensile strength hardness flexibility adhesion elastic modulus cnts electrical electronic barium titanate bt perovskite piezoelectric optical light absorption scattering emission beer-lambert surface plasmon resonance quantum dots thermal conductors insulators graphene sio2 polycarbonate magnetic superparamagnetism mri chemical surface energy catalytic adsorption",
   applications:
-    "part i nanotechnology 4 major applications recent innovations nanoelectronics moore law 7 nm 20-billion-transistor ballistic transport molecular electronics cnt-fets single-electron transistors sets coulomb blockade quantum dot qled nanowire zno inp si memristors nanomedicine targeted drug delivery liposomes dendrimers polymeric gold silica diagnostics imaging mri covid-19 point-of-care cancer therapy epr enhanced permeability retention active targeting doxil nanofibers silver wound dressings nanosensors chemical biological biosensors physical co2 nox glucose wearables energy solar hydrogen fuel cells batteries environment water purification air filtration nanocatalysts remediation zero-valent iron consumer textiles uv sunscreens food packaging industrial scratch-resistant self-cleaning coatings nano-lubricants concrete",
+    "nanotechnology 4 major applications recent innovations nanoelectronics moore law 7 nm 20-billion-transistor ballistic transport molecular electronics cnt-fets single-electron transistors sets coulomb blockade quantum dot qled nanowire zno inp si memristors nanomedicine targeted drug delivery liposomes dendrimers polymeric gold silica diagnostics imaging mri covid-19 point-of-care cancer therapy epr enhanced permeability retention active targeting doxil nanofibers silver wound dressings nanosensors chemical biological biosensors physical co2 nox glucose wearables energy solar hydrogen fuel cells batteries environment water purification air filtration nanocatalysts remediation zero-valent iron consumer textiles uv sunscreens food packaging industrial scratch-resistant self-cleaning coatings nano-lubricants concrete",
 } as const;
 
 export function hasPart1Match(searchQuery: string): boolean {
@@ -214,15 +219,6 @@ export function Part1Nanotechnology({
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-1">
-        <Badge variant="outline" className="w-fit">
-          Part I
-        </Badge>
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Nanotechnology &amp; Recent Nano-Innovations
-        </h2>
-      </div>
-
       {showFundamentals ? (
         <section id="nano-fundamentals" className="flex flex-col gap-4 scroll-mt-20">
           <div className="flex items-center gap-2">
@@ -558,7 +554,7 @@ export function Part1Nanotechnology({
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="nanoelectronics">
+            <TabsContent value="nanoelectronics" className="flex flex-col gap-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Nanoelectronics</CardTitle>
@@ -650,9 +646,10 @@ export function Part1Nanotechnology({
                   </div>
                 </CardContent>
               </Card>
+              <NanoelectronicsSketch />
             </TabsContent>
 
-            <TabsContent value="nanomedicine">
+            <TabsContent value="nanomedicine" className="flex flex-col gap-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Nanomedicine</CardTitle>
@@ -745,9 +742,10 @@ export function Part1Nanotechnology({
                   </Alert>
                 </CardContent>
               </Card>
+              <NanomedicineDeliverySketch />
             </TabsContent>
 
-            <TabsContent value="nanosensors">
+            <TabsContent value="nanosensors" className="flex flex-col gap-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Nanosensors</CardTitle>
@@ -815,6 +813,7 @@ export function Part1Nanotechnology({
                   </div>
                 </CardContent>
               </Card>
+              <NanosensorTransductionSketch />
             </TabsContent>
 
             <TabsContent value="other">

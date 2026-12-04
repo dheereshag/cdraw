@@ -15,37 +15,30 @@ export const UNIT_3_SECTIONS: TocSection[] = [
   {
     id: "water-structure",
     title: "1. Structure & Physical Properties of Water",
-    part: "Fundamentals",
   },
   {
     id: "hard-soft-water",
     title: "2. Hard vs. Soft Water & Types of Hardness",
-    part: "Fundamentals",
   },
   {
     id: "estimation-units",
     title: "3. Estimation & Units of Hardness",
-    part: "Analysis",
   },
   {
     id: "softening-methods",
     title: "4. Water Softening Methods",
-    part: "Treatment",
   },
   {
     id: "boiler-feed-water",
     title: "5. Boiler Feed Water & Boiler Troubles",
-    part: "Industrial",
   },
   {
     id: "disinfection",
     title: "6. Disinfection (Removal of Microorganisms)",
-    part: "Treatment",
   },
   {
     id: "quick-review",
     title: "7. Quick Review Questions",
-    part: "Review",
   },
 ];
 
@@ -187,10 +180,9 @@ export function Unit3View({ searchQuery = "" }: Unit3ViewProps) {
     }
     const matching = UNIT_3_SECTIONS.filter((sec) => {
       const titleMatch = sec.title.toLowerCase().includes(normalizedQuery);
-      const partMatch = sec.part?.toLowerCase().includes(normalizedQuery);
       const contentMatch =
         SECTION_SEARCH_INDEX[sec.id]?.includes(normalizedQuery) ?? false;
-      return titleMatch || partMatch || contentMatch;
+      return titleMatch || contentMatch;
     }).map((s) => s.id);
     return new Set(matching);
   }, [normalizedQuery]);

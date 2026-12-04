@@ -100,13 +100,13 @@ export function StudyShell({
 
             <Link
               href="/"
-              className="flex items-center gap-2 font-serif text-lg font-semibold tracking-tight"
+              className="flex items-center gap-2 font-serif text-lg font-semibold leading-none tracking-tight"
             >
               <HugeiconsIcon
                 icon={BookOpen01Icon}
-                className="size-5 text-primary"
+                className="size-4 shrink-0 text-primary"
               />
-              <span>ChemNotes</span>
+              <div className="translate-y-0.5">ChemNotes</div>
             </Link>
 
             <nav className="hidden items-center gap-1 sm:flex">
@@ -182,13 +182,13 @@ export function StudyShell({
         >
           {sections.length > 0 ? (
             <aside className="hidden lg:block">
-              <div className="sticky top-20 flex max-h-[calc(100vh-6rem)] flex-col overflow-hidden rounded-lg border bg-card p-3">
+              <div className="sticky top-20 flex max-h-[calc(100vh-7rem)] flex-col rounded-lg border bg-card p-3">
                 <p className="mb-2 shrink-0 px-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   On this page
                 </p>
-                <ScrollArea className="h-[calc(100vh-10rem)] min-h-0 pr-2">
+                <div className="min-h-0 overflow-y-auto pr-1">
                   {renderToc()}
-                </ScrollArea>
+                </div>
               </div>
             </aside>
           ) : null}

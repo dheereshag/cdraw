@@ -2,8 +2,10 @@ import type { Drawable, Options } from "roughjs/bin/core";
 import {
   SKETCH_COLORS,
   SketchFigure,
+  type BrushPathItem,
   type SketchDrawContext,
 } from "@/components/study/SketchCanvas";
+import { createBrushPath } from "@/components/study/SumiBrush";
 
 function drawDashedLine(
   ctx: SketchDrawContext,
@@ -1281,6 +1283,1033 @@ export function BoilerScaleVsOzonationSketch() {
             fill={SKETCH_COLORS.sumiMuted}
           >
             Disinfected Water →
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 5. LimeSodaProcessSketch (Hybrid roughjs + perfect-freehand)
+// ---------------------------------------------------------------------------
+const LIME_SODA_BRUSH_PATHS: BrushPathItem[] = [
+  // Cold tank swirling flow path (sumi)
+  {
+    d: createBrushPath(
+      [
+        [111, 88, 0.3],
+        [111, 148, 0.7],
+        [148, 174, 0.6],
+        [164, 130, 0.55],
+        [208, 112, 0.3],
+      ],
+      { size: 4 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.35,
+  },
+  // Cold alum flocculation swirl (vermillion)
+  {
+    d: createBrushPath(
+      [
+        [84, 126, 0.25],
+        [111, 134, 0.8],
+        [138, 124, 0.25],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.75,
+  },
+  // Hot superheated steam plume (vermillion)
+  {
+    d: createBrushPath(
+      [
+        [350, 144, 0.25],
+        [366, 122, 0.75],
+        [384, 100, 0.6],
+        [398, 82, 0.2],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.7,
+  },
+  // Hot conical sedimentation flow (sumi)
+  {
+    d: createBrushPath(
+      [
+        [434, 110, 0.3],
+        [474, 114, 0.75],
+        [491, 166, 0.5],
+      ],
+      { size: 4 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.35,
+  },
+];
+
+function drawLimeSodaProcess(ctx: SketchDrawContext): Drawable[] {
+  return [
+    // Vertical panel divider
+    ...drawDashedLine(ctx, 316, 16, 316, 282, 6, 5, {
+      stroke: SKETCH_COLORS.sumiMuted,
+      strokeWidth: 1.2,
+    }),
+
+    // --- LEFT PANEL: Cold Lime-Soda (25-30 C) ---
+    ...drawArrow(ctx, 111, 46, 111, 76, { strokeWidth: 1.8 }, 6),
+    // Outer settling chamber
+    ctx.gen.rectangle(42, 78, 138, 138, ctx.defaults({ strokeWidth: 1.8 })),
+    // Inner mixing chamber
+    ctx.gen.rectangle(
+      76,
+      78,
+      70,
+      96,
+      ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", strokeWidth: 1.6 })
+    ),
+    // Rotating stirrer shaft + paddles
+    ctx.gen.line(111, 66, 111, 154, ctx.defaults({ strokeWidth: 2 })),
+    ctx.gen.line(91, 118, 131, 118, ctx.vermillion({ strokeWidth: 2 })),
+    ctx.gen.line(91, 140, 131, 140, ctx.vermillion({ strokeWidth: 2 })),
+    // Settling sludge particles
+    ctx.gen.circle(64, 203, 7, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.circle(90, 206, 6, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.circle(132, 205, 7, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    ctx.gen.circle(156, 202, 6, ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid" })),
+    // Pipe to wood-fibre filter
+    ...drawArrow(ctx, 180, 112, 214, 112, { strokeWidth: 1.8 }, 6),
+    // Wood-fibre filter
+    ctx.gen.rectangle(
+      214,
+      86,
+      72,
+      92,
+      ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "hachure", hachureGap: 6, strokeWidth: 1.8 })
+    ),
+    // Softened water outlet
+    ...drawArrow(ctx, 250, 178, 250, 224, { strokeWidth: 1.8 }, 6),
+
+    // --- RIGHT PANEL: Hot Lime-Soda (95-100 C) ---
+    ...drawArrow(ctx, 387, 46, 387, 72, { strokeWidth: 1.8 }, 6),
+    // Reaction tank
+    ctx.gen.rectangle(344, 72, 86, 98, ctx.defaults({ strokeWidth: 1.8 })),
+    // Superheated steam inlet
+    ...drawArrow(
+      ctx,
+      322,
+      120,
+      344,
+      120,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 2 },
+      5
+    ),
+    // Pipe to conical sedimentation tank
+    ...drawArrow(ctx, 430, 110, 454, 110, { strokeWidth: 1.8 }, 6),
+    // Conical sedimentation tank
+    ctx.gen.rectangle(454, 78, 74, 46, ctx.defaults({ strokeWidth: 1.8 })),
+    ctx.gen.linearPath(
+      [
+        [454, 124],
+        [491, 186],
+        [528, 124],
+      ],
+      ctx.defaults({ strokeWidth: 1.8 })
+    ),
+    // Sludge drain at cone apex
+    ...drawArrow(ctx, 491, 186, 491, 212, { stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.5 }, 5),
+    // Pipe to sand filter
+    ...drawArrow(ctx, 528, 102, 550, 102, { strokeWidth: 1.8 }, 6),
+    // Sand filter
+    ctx.gen.rectangle(
+      550,
+      82,
+      72,
+      92,
+      ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "dots", hachureGap: 6, strokeWidth: 1.8 })
+    ),
+    // Softened water outlet
+    ...drawArrow(ctx, 586, 174, 586, 224, { strokeWidth: 1.8 }, 6),
+  ];
+}
+
+export function LimeSodaProcessSketch() {
+  return (
+    <SketchFigure
+      title="Cold vs. Hot Lime-Soda Softening Process"
+      caption="Cold (25–30 °C) requires stirrer + alum coagulant + wood-fibre filter (50–60 ppm residual). Hot (95–100 °C) uses superheated steam + conical sedimentation + sand filter (15–30 ppm residual)."
+      width={640}
+      height={295}
+      seed={61}
+      draw={drawLimeSodaProcess}
+      brushPaths={LIME_SODA_BRUSH_PATHS}
+      labels={
+        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={10.5}>
+          {/* Left Panel */}
+          <text
+            x={158}
+            y={22}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={12}
+            fill={SKETCH_COLORS.sumi}
+          >
+            A. Cold Lime-Soda (25–30 °C)
+          </text>
+          <text
+            x={111}
+            y={40}
+            textAnchor="middle"
+            fontWeight={600}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Raw Water + Lime + Soda + Alum
+          </text>
+          <text
+            x={111}
+            y={104}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Stirrer
+          </text>
+          <text
+            x={111}
+            y={162}
+            textAnchor="middle"
+            fontSize={9.5}
+            fontWeight={600}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Alum Coagulant
+          </text>
+          <text
+            x={111}
+            y={192}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Settling Sludge
+          </text>
+          <text
+            x={250}
+            y={128}
+            textAnchor="middle"
+            fontWeight={700}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Wood-Fibre
+          </text>
+          <text
+            x={250}
+            y={142}
+            textAnchor="middle"
+            fontWeight={700}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Filter
+          </text>
+          <text
+            x={250}
+            y={242}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            50–60 ppm
+          </text>
+          <text
+            x={158}
+            y={264}
+            textAnchor="middle"
+            fontSize={10}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Slow reaction • Coagulant required
+          </text>
+
+          {/* Right Panel */}
+          <text
+            x={478}
+            y={22}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={12}
+            fill={SKETCH_COLORS.sumi}
+          >
+            B. Hot Lime-Soda (95–100 °C)
+          </text>
+          <text
+            x={387}
+            y={40}
+            textAnchor="middle"
+            fontWeight={600}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Raw Water + Lime + Soda
+          </text>
+          <text
+            x={387}
+            y={104}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Reaction
+          </text>
+          <text
+            x={387}
+            y={118}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Tank
+          </text>
+          <text
+            x={338}
+            y={190}
+            textAnchor="start"
+            fontSize={9.5}
+            fontWeight={700}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Superheated Steam →
+          </text>
+          <text
+            x={491}
+            y={104}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Conical
+          </text>
+          <text
+            x={491}
+            y={116}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Settler
+          </text>
+          <text
+            x={491}
+            y={224}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Sludge
+          </text>
+          <text
+            x={586}
+            y={124}
+            textAnchor="middle"
+            fontWeight={700}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Sand
+          </text>
+          <text
+            x={586}
+            y={138}
+            textAnchor="middle"
+            fontWeight={700}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Filter
+          </text>
+          <text
+            x={586}
+            y={242}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            15–30 ppm
+          </text>
+          <text
+            x={478}
+            y={264}
+            textAnchor="middle"
+            fontSize={10}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Rapid reaction • No coagulant needed
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 6. BoilerCorrosionSketch (Hybrid roughjs + perfect-freehand)
+// ---------------------------------------------------------------------------
+const BOILER_CORROSION_BRUSH_PATHS: BrushPathItem[] = [
+  // Sumi ink grain along Boiler Fe Wall
+  {
+    d: createBrushPath(
+      [
+        [28, 208, 0.3],
+        [180, 206, 0.75],
+        [410, 209, 0.7],
+        [610, 206, 0.25],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.4,
+  },
+  // Zone 1 rust mound accent (vermillion)
+  {
+    d: createBrushPath(
+      [
+        [76, 178, 0.3],
+        [116, 162, 0.85],
+        [156, 178, 0.3],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  // Zone 2 acid etching pit accent (vermillion)
+  {
+    d: createBrushPath(
+      [
+        [280, 184, 0.3],
+        [318, 198, 0.85],
+        [356, 184, 0.3],
+      ],
+      { size: 4.5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.85,
+  },
+  // Zone 3 continuous HCl regeneration arc (vermillion)
+  {
+    d: createBrushPath(
+      [
+        [478, 158, 0.3],
+        [518, 172, 0.8],
+        [558, 152, 0.7],
+        [548, 122, 0.35],
+      ],
+      { size: 4.2 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.75,
+  },
+];
+
+function drawBoilerCorrosion(ctx: SketchDrawContext): Drawable[] {
+  return [
+    // Water surface wave across top
+    ctx.gen.curve(
+      [
+        [24, 52],
+        [140, 48],
+        [280, 54],
+        [440, 49],
+        [616, 52],
+      ],
+      ctx.defaults({ stroke: SKETCH_COLORS.sumiMuted, strokeWidth: 1.4 })
+    ),
+
+    // Vertical zone dividers
+    ...drawDashedLine(ctx, 216, 56, 216, 180, 5, 5, {
+      stroke: SKETCH_COLORS.sumiMuted,
+      strokeWidth: 1.1,
+    }),
+    ...drawDashedLine(ctx, 420, 56, 420, 180, 5, 5, {
+      stroke: SKETCH_COLORS.sumiMuted,
+      strokeWidth: 1.1,
+    }),
+
+    // Boiler Fe Wall across bottom
+    ctx.gen.rectangle(
+      24,
+      182,
+      592,
+      46,
+      ctx.defaults({
+        strokeWidth: 2,
+        fill: SKETCH_COLORS.cream,
+        fillStyle: "hachure",
+        hachureGap: 8,
+      })
+    ),
+
+    // --- ZONE 1: Dissolved O2 Rusting ---
+    ctx.gen.circle(86, 86, 12, ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid" })),
+    ctx.gen.circle(146, 92, 12, ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid" })),
+    ...drawArrow(
+      ctx,
+      116,
+      100,
+      116,
+      136,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.8 },
+      6
+    ),
+    // Rust mound on Fe wall
+    ctx.gen.polygon(
+      [
+        [72, 182],
+        [92, 166],
+        [116, 160],
+        [142, 167],
+        [160, 182],
+      ],
+      ctx.vermillion({ fillStyle: "cross-hatch", hachureGap: 5, strokeWidth: 1.8 })
+    ),
+
+    // --- ZONE 2: Dissolved CO2 -> H2CO3 Acid Attack ---
+    ...drawArrow(
+      ctx,
+      298,
+      116,
+      298,
+      174,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.8 },
+      6
+    ),
+    ...drawArrow(
+      ctx,
+      338,
+      116,
+      338,
+      174,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.8 },
+      6
+    ),
+    // Acid-etched pit in Fe wall
+    ctx.gen.polygon(
+      [
+        [276, 182],
+        [292, 196],
+        [318, 200],
+        [344, 195],
+        [360, 182],
+      ],
+      ctx.vermillion({ fillStyle: "hachure", hachureGap: 4, strokeWidth: 1.8 })
+    ),
+
+    // --- ZONE 3: MgCl2 -> HCl Continuous Regeneration Cycle ---
+    ...drawArrow(ctx, 518, 86, 518, 108, { strokeWidth: 1.6 }, 5),
+    // HCl attacks Fe (downward)
+    ...drawArrow(
+      ctx,
+      474,
+      128,
+      474,
+      176,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.8 },
+      6
+    ),
+    // FeCl2 + H2O regenerates HCl (upward)
+    ...drawArrow(
+      ctx,
+      562,
+      176,
+      562,
+      128,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.8 },
+      6
+    ),
+    // Top return arrow completing cycle
+    ...drawArrow(
+      ctx,
+      556,
+      120,
+      482,
+      120,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 1.6 },
+      5
+    ),
+    // Corrosion pit under Zone 3
+    ctx.gen.polygon(
+      [
+        [454, 182],
+        [466, 194],
+        [484, 194],
+        [496, 182],
+      ],
+      ctx.vermillion({ fillStyle: "hachure", hachureGap: 4, strokeWidth: 1.6 })
+    ),
+  ];
+}
+
+export function BoilerCorrosionSketch() {
+  return (
+    <SketchFigure
+      title="Boiler Corrosion Mechanisms on Iron (Fe) Wall"
+      caption="Three chemical pathways attacking boiler Fe walls: dissolved O₂ rusting, CO₂ → H₂CO₃ acid attack, and MgCl₂ hydrolysis driving a continuous HCl regeneration cycle."
+      width={640}
+      height={285}
+      seed={71}
+      draw={drawBoilerCorrosion}
+      brushPaths={BOILER_CORROSION_BRUSH_PATHS}
+      labels={
+        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={10.5}>
+          {/* Zone 1 */}
+          <text
+            x={116}
+            y={26}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            1. Dissolved O₂ (Rusting)
+          </text>
+          <text
+            x={86}
+            y={90}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            O₂
+          </text>
+          <text
+            x={146}
+            y={96}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            O₂
+          </text>
+          <text
+            x={116}
+            y={152}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Fe(OH)₂ → Fe₂O₃·2H₂O
+          </text>
+          <text
+            x={116}
+            y={248}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            2Fe + 2H₂O + O₂ → 2Fe(OH)₂
+          </text>
+
+          {/* Zone 2 */}
+          <text
+            x={318}
+            y={26}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            2. Dissolved CO₂ (Acid Attack)
+          </text>
+          <text
+            x={318}
+            y={76}
+            textAnchor="middle"
+            fontWeight={600}
+            fill={SKETCH_COLORS.sumi}
+          >
+            CO₂ + H₂O → H₂CO₃
+          </text>
+          <text
+            x={318}
+            y={94}
+            textAnchor="middle"
+            fontWeight={700}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Carbonic Acid Attack
+          </text>
+          <text
+            x={318}
+            y={248}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Slow acid etching of Fe wall
+          </text>
+
+          {/* Zone 3 */}
+          <text
+            x={518}
+            y={26}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            3. MgCl₂ → HCl Cycle
+          </text>
+          <text
+            x={518}
+            y={76}
+            textAnchor="middle"
+            fontWeight={600}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            MgCl₂ + 2H₂O → Mg(OH)₂ + 2HCl
+          </text>
+          <text
+            x={468}
+            y={148}
+            textAnchor="end"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            +2HCl
+          </text>
+          <text
+            x={568}
+            y={148}
+            textAnchor="start"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Regen
+          </text>
+          <text
+            x={518}
+            y={150}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            FeCl₂
+          </text>
+          <text
+            x={518}
+            y={248}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            FeCl₂ + 2H₂O → Fe(OH)₂ + 2HCl
+          </text>
+
+          {/* Boiler Fe Wall Label */}
+          <text
+            x={318}
+            y={220}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={12}
+            fill={SKETCH_COLORS.sumi}
+          >
+            BOILER IRON (Fe) WALL
+          </text>
+          <text
+            x={320}
+            y={272}
+            textAnchor="middle"
+            fontSize={10}
+            fontWeight={600}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Regenerated HCl sustains continuous electrochemical/acid corrosion
+          </text>
+        </g>
+      }
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 7. ChlorinationDisinfectionSketch (Hybrid roughjs + perfect-freehand)
+// ---------------------------------------------------------------------------
+const CHLORINATION_BRUSH_PATHS: BrushPathItem[] = [
+  // Vermillion oxidation slash from HOCl into microbial enzyme
+  {
+    d: createBrushPath(
+      [
+        [394, 126, 0.3],
+        [436, 114, 0.85],
+        [486, 126, 0.75],
+        [534, 134, 0.3],
+      ],
+      { size: 5 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.8,
+  },
+  // Vermillion X-strike across inactivated enzyme
+  {
+    d: createBrushPath(
+      [
+        [520, 120, 0.35],
+        [534, 134, 0.85],
+        [548, 148, 0.35],
+      ],
+      { size: 4 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.9,
+  },
+  {
+    d: createBrushPath(
+      [
+        [548, 120, 0.35],
+        [534, 134, 0.85],
+        [520, 148, 0.35],
+      ],
+      { size: 4 }
+    ),
+    fill: SKETCH_COLORS.vermillion,
+    opacity: 0.9,
+  },
+  // Sumi brush underline under pH equilibrium
+  {
+    d: createBrushPath(
+      [
+        [232, 160, 0.2],
+        [305, 158, 0.75],
+        [378, 160, 0.2],
+      ],
+      { size: 3.5 }
+    ),
+    fill: SKETCH_COLORS.sumi,
+    opacity: 0.5,
+  },
+];
+
+function drawChlorinationDisinfection(ctx: SketchDrawContext): Drawable[] {
+  return [
+    // Source 1: Cl2 Gas
+    ctx.gen.rectangle(
+      20,
+      48,
+      148,
+      58,
+      ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid", strokeWidth: 1.8 })
+    ),
+    // Source 2: Ca(OCl)2 Bleaching Powder
+    ctx.gen.rectangle(
+      20,
+      148,
+      148,
+      58,
+      ctx.defaults({ fill: SKETCH_COLORS.cream, fillStyle: "solid", strokeWidth: 1.8 })
+    ),
+
+    // Converging arrows into HOCl chamber
+    ...drawArrow(ctx, 168, 77, 214, 112, { strokeWidth: 1.8 }, 6),
+    ...drawArrow(ctx, 168, 177, 214, 140, { strokeWidth: 1.8 }, 6),
+
+    // Center: HOCl + pH equilibrium box
+    ctx.gen.rectangle(
+      216,
+      82,
+      178,
+      92,
+      ctx.vermillion({ fillStyle: "hachure", hachureGap: 8, strokeWidth: 2 })
+    ),
+
+    // Oxidation arrow into microbe
+    ...drawArrow(
+      ctx,
+      394,
+      126,
+      454,
+      126,
+      { stroke: SKETCH_COLORS.vermillion, strokeWidth: 2 },
+      7
+    ),
+
+    // Right: Microbe cell & enzyme target
+    ctx.gen.ellipse(
+      534,
+      130,
+      148,
+      98,
+      ctx.defaults({ fill: SKETCH_COLORS.paper, fillStyle: "solid", strokeWidth: 2 })
+    ),
+    ctx.gen.circle(
+      534,
+      134,
+      36,
+      ctx.vermillion({ fillStyle: "dots", hachureGap: 6, strokeWidth: 1.6 })
+    ),
+  ];
+}
+
+export function ChlorinationDisinfectionSketch() {
+  return (
+    <SketchFigure
+      title="Chlorination & Bleaching Powder Disinfection Mechanism"
+      caption="Cl₂ gas and Ca(OCl)₂ hydrolyze in water to form active hypochlorous acid (HOCl), which dissociates pH-dependently (HOCl ⇌ H⁺ + OCl⁻) and oxidizes microbial metabolic enzymes."
+      width={640}
+      height={275}
+      seed={83}
+      draw={drawChlorinationDisinfection}
+      brushPaths={CHLORINATION_BRUSH_PATHS}
+      labels={
+        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={10.5}>
+          {/* Left Sources */}
+          <text
+            x={94}
+            y={70}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Cl₂ Gas + H₂O
+          </text>
+          <text
+            x={94}
+            y={88}
+            textAnchor="middle"
+            fontSize={10}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            → HOCl + HCl
+          </text>
+
+          <text
+            x={94}
+            y={170}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Ca(OCl)₂ + H₂O
+          </text>
+          <text
+            x={94}
+            y={188}
+            textAnchor="middle"
+            fontSize={10}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            → 2HOCl + Ca(OH)₂
+          </text>
+
+          {/* Center HOCl */}
+          <text
+            x={305}
+            y={108}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={13}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            HOCl (Active Oxidant)
+          </text>
+          <text
+            x={305}
+            y={132}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11}
+            fill={SKETCH_COLORS.sumi}
+          >
+            HOCl ⇌ H⁺ + OCl⁻
+          </text>
+          <text
+            x={305}
+            y={150}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            (pH-dependent equilibrium)
+          </text>
+
+          {/* Arrow label */}
+          <text
+            x={424}
+            y={108}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={10}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Oxidizes
+          </text>
+
+          {/* Right Microbe */}
+          <text
+            x={534}
+            y={72}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={11}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Microbial Cell
+          </text>
+          <text
+            x={534}
+            y={166}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={9.5}
+            fill={SKETCH_COLORS.vermillion}
+          >
+            Metabolic Enzyme
+          </text>
+          <text
+            x={534}
+            y={204}
+            textAnchor="middle"
+            fontWeight={700}
+            fontSize={10.5}
+            fill={SKETCH_COLORS.sumi}
+          >
+            Enzyme Inactivated
+          </text>
+          <text
+            x={534}
+            y={220}
+            textAnchor="middle"
+            fontSize={9.5}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            (Pathogen Destroyed)
+          </text>
+
+          {/* Bottom Summary */}
+          <text
+            x={320}
+            y={258}
+            textAnchor="middle"
+            fontSize={10.5}
+            fontWeight={600}
+            fill={SKETCH_COLORS.sumiMuted}
+          >
+            Protective residual remains in treated water to prevent re-contamination
           </text>
         </g>
       }

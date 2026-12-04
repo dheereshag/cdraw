@@ -13,7 +13,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
 import { AlertTriangle, CheckCircle2, Filter } from "lucide-react";
-import { SofteningColumnsSketch } from "./Unit3Sketches";
+import {
+  LimeSodaProcessSketch,
+  SofteningColumnsSketch,
+} from "./Unit3Sketches";
 
 const LIME_SODA_COMPARISON_ROWS = [
   [
@@ -134,6 +137,8 @@ export function SofteningMethods({
                   </li>
                 </ul>
               </div>
+
+              <LimeSodaProcessSketch />
 
               <div className="grid gap-4 md:grid-cols-2">
                 <Alert>

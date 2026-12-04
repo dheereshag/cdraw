@@ -1,5 +1,5 @@
 import * as React from "react";
-import { getStroke } from "perfect-freehand";
+import { getStroke, type StrokeOptions } from "perfect-freehand";
 import { cn } from "@/lib/utils";
 
 function getSvgPathFromStroke(stroke: number[][]) {
@@ -16,24 +16,33 @@ function getSvgPathFromStroke(stroke: number[][]) {
   return d.join(" ");
 }
 
-const DEFAULT_STROKE_POINTS: [number, number, number][] = [
-  [4, 9, 0.25],
-  [48, 7.5, 0.65],
-  [140, 8.2, 0.85],
-  [260, 7.2, 0.78],
-  [390, 8.6, 0.7],
-  [510, 7.8, 0.55],
-  [596, 9, 0.15],
-];
+export function createBrushPath(
+  points: [number, number, number][],
+  options?: StrokeOptions
+): string {
+  return getSvgPathFromStroke(
+    getStroke(points, {
+      size: 4.5,
+      thinning: 0.65,
+      smoothing: 0.6,
+      streamline: 0.55,
+      simulatePressure: false,
+      ...options,
+    })
+  );
+}
 
-const BRUSH_PATH = getSvgPathFromStroke(
-  getStroke(DEFAULT_STROKE_POINTS, {
-    size: 5,
-    thinning: 0.65,
-    smoothing: 0.6,
-    streamline: 0.55,
-    simulatePressure: false,
-  })
+const BRUSH_PATH = createBrushPath(
+  [
+    [4, 9, 0.25],
+    [48, 7.5, 0.65],
+    [140, 8.2, 0.85],
+    [260, 7.2, 0.78],
+    [390, 8.6, 0.7],
+    [510, 7.8, 0.55],
+    [596, 9, 0.15],
+  ],
+  { size: 5 }
 );
 
 interface SumiBrushDividerProps {
