@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796390938010,
+      "tag": "20261204132858_wandering_shinobi_shaw",
+      "breakpoints": true
+    }
+  ]
+}

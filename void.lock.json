@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": {},
+  "resolved": {
+    "account_id": "ae792d63fb6118270dd701f49aabe4e7",
+    "compatibility_date": "2026-03-24",
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "cdraw-db",
+        "database_id": "4c17bdb2-a06c-4907-b5dc-73bd96c0c81d",
+        "migrations_dir": "./db/migrations"
+      }
+    ],
+    "name": "cdraw"
+  },
+  "text": "{\n  \"account_id\": \"ae792d63fb6118270dd701f49aabe4e7\",\n  \"compatibility_date\": \"2026-03-24\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"cdraw-db\",\n      \"database_id\": \"4c17bdb2-a06c-4907-b5dc-73bd96c0c81d\",\n      \"migrations_dir\": \"./db/migrations\"\n    }\n  ],\n  \"name\": \"cdraw\"\n}\n"
+}
