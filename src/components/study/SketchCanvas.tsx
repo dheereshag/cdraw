@@ -14,12 +14,12 @@ import {
 import { cn } from "@/lib/utils";
 
 export const SKETCH_COLORS = {
-  sumi: "#1F1B18",
-  sumiMuted: "#685F57",
-  vermillion: "#C93B2B",
-  vermillionSoft: "#F7E8E5",
-  paper: "#FAF7F2",
-  cream: "#F4EFE6",
+  sumi: "var(--sketch-ink)",
+  sumiMuted: "var(--sketch-ink-muted)",
+  vermillion: "var(--sketch-vermillion)",
+  vermillionSoft: "var(--sketch-vermillion-soft)",
+  paper: "var(--sketch-paper)",
+  cream: "var(--sketch-cream)",
 } as const;
 
 export interface SketchDrawContext {
@@ -57,6 +57,32 @@ export const SketchFigure = React.memo(function SketchFigure({
   labels,
   className,
 }: SketchFigureProps) {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = React.useState({ left: false, right: false });
+
+  const updateEdges = React.useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 2;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    setEdges((prev) =>
+      prev.left === left && prev.right === right ? prev : { left, right }
+    );
+  }, []);
+
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateEdges();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(updateEdges);
+    ro.observe(el);
+    if (el.firstElementChild) {
+      ro.observe(el.firstElementChild);
+    }
+    return () => ro.disconnect();
+  }, [updateEdges, width, height]);
+
   const paths = React.useMemo(() => {
     const gen = rough.generator();
     const ctx: SketchDrawContext = {
@@ -98,34 +124,52 @@ export const SketchFigure = React.memo(function SketchFigure({
         </Badge>
       </CardHeader>
       <CardContent className="pt-2">
-        <div className="w-full overflow-x-auto rounded-md border bg-background p-2">
-          <svg
-            viewBox={`0 0 ${width} ${height}`}
-            className="h-auto w-full min-w-[440px]"
-            role="img"
-            aria-label={title}
+        <div className="relative">
+          {edges.left ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-px left-px z-10 w-6 rounded-l-md bg-gradient-to-r from-background/95 to-transparent"
+            />
+          ) : null}
+          {edges.right ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-px right-px z-10 w-6 rounded-r-md bg-gradient-to-l from-background/95 to-transparent"
+            />
+          ) : null}
+          <div
+            ref={scrollRef}
+            onScroll={updateEdges}
+            className="w-full overflow-x-auto rounded-md border bg-background p-2"
           >
-            {paths.map((p, idx) => (
-              <path
-                key={idx}
-                d={p.d}
-                stroke={p.stroke}
-                strokeWidth={p.strokeWidth}
-                fill={p.fill ?? "none"}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ))}
-            {brushPaths?.map((b, idx) => (
-              <path
-                key={`b-${idx}`}
-                d={b.d}
-                fill={b.fill}
-                opacity={b.opacity ?? 0.9}
-              />
-            ))}
-            {labels}
-          </svg>
+            <svg
+              viewBox={`0 0 ${width} ${height}`}
+              className="h-auto w-full min-w-[440px]"
+              role="img"
+              aria-label={title}
+            >
+              {paths.map((p, idx) => (
+                <path
+                  key={idx}
+                  d={p.d}
+                  stroke={p.stroke}
+                  strokeWidth={p.strokeWidth}
+                  fill={p.fill ?? "none"}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ))}
+              {brushPaths?.map((b, idx) => (
+                <path
+                  key={`b-${idx}`}
+                  d={b.d}
+                  fill={b.fill}
+                  opacity={b.opacity ?? 0.9}
+                />
+              ))}
+              {labels}
+            </svg>
+          </div>
         </div>
       </CardContent>
     </Card>
@@ -148,21 +192,73 @@ export const InkHighlight = React.memo(function InkHighlight({
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const annotation = annotate(el, {
-      type,
-      color,
-      strokeWidth: 1.6,
-      padding: 2,
-      animate: false,
-    });
-    annotation.show();
+
+    let disposed = false;
+    let rafId = 0;
+    let annotation: ReturnType<typeof annotate> | null = null;
+
+    const mountAnnotation = () => {
+      if (disposed) return;
+      annotation?.remove();
+      annotation = annotate(el, {
+        type,
+        color,
+        strokeWidth: 1.6,
+        padding: 2,
+        animate: false,
+        multiline: true,
+      });
+      annotation.show();
+    };
+
+    mountAnnotation();
+
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!disposed) {
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(mountAnnotation);
+        }
+      });
+    }
+
+    let ro: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      const target = el.parentElement ?? el;
+      let lastWidth = target.getBoundingClientRect().width;
+      let lastHeight = target.getBoundingClientRect().height;
+      ro = new ResizeObserver((entries) => {
+        const rect = entries[0]?.contentRect;
+        if (
+          rect &&
+          Math.abs(rect.width - lastWidth) < 0.5 &&
+          Math.abs(rect.height - lastHeight) < 0.5
+        ) {
+          return;
+        }
+        if (rect) {
+          lastWidth = rect.width;
+          lastHeight = rect.height;
+        }
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(mountAnnotation);
+      });
+      ro.observe(target);
+      if (target !== el) {
+        ro.observe(el);
+      }
+    }
+
     return () => {
-      annotation.remove();
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      annotation?.remove();
     };
   }, [type, color]);
 
   return (
-    <span ref={ref} className="inline-block font-medium">
+    <span ref={ref} className="inline font-medium">
       {children}
     </span>
   );

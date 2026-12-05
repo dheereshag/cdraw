@@ -55,7 +55,7 @@ export const SumiBrushDivider = React.memo(function SumiBrushDivider({
   return (
     <svg
       viewBox="0 0 600 16"
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
       className={cn("h-2.5 w-full text-primary/85", className)}
     >
