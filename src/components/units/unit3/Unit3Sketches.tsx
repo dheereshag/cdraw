@@ -188,7 +188,7 @@ export function WaterGeometrySketch() {
       seed={11}
       draw={drawWaterGeometry}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={12}>
+        <g fontFamily="var(--font-sans)" fontSize={12}>
           {/* Atom symbols */}
           <text
             x={O1.x}
@@ -411,6 +411,9 @@ function drawConicalFlask(
   ];
 }
 
+const EDTA_BLUE = `color-mix(in srgb, rgb(58 123 184) 75%, ${SKETCH_COLORS.sumi})`;
+const EDTA_BLUE_SOFT = `color-mix(in srgb, rgb(58 123 184) 28%, ${SKETCH_COLORS.paper})`;
+
 function drawEdtaTitration(ctx: SketchDrawContext): Drawable[] {
   return [
     // Left: Burette above conical flask (cx = 175)
@@ -447,8 +450,8 @@ function drawEdtaTitration(ctx: SketchDrawContext): Drawable[] {
       435,
       132,
       ctx.defaults({
-        stroke: "#2C5E8A",
-        fill: "#DCEAF5",
+        stroke: EDTA_BLUE,
+        fill: EDTA_BLUE_SOFT,
         fillStyle: "hachure",
         hachureGap: 5,
       })
@@ -466,7 +469,7 @@ export function EdtaTitrationSketch() {
       seed={23}
       draw={drawEdtaTitration}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={11}>
+        <g fontFamily="var(--font-sans)" fontSize={11}>
           {/* Burette label */}
           <text
             x={194}
@@ -552,7 +555,7 @@ export function EdtaTitrationSketch() {
             textAnchor="middle"
             fontWeight={700}
             fontSize={12}
-            fill="#2C5E8A"
+            fill={EDTA_BLUE}
           >
             Endpoint Reached
           </text>
@@ -560,7 +563,7 @@ export function EdtaTitrationSketch() {
             x={502}
             y={168}
             fontWeight={600}
-            fill="#2C5E8A"
+            fill={EDTA_BLUE}
           >
             Free EBT (Blue)
           </text>
@@ -582,7 +585,7 @@ export function EdtaTitrationSketch() {
             textAnchor="middle"
             fontWeight={700}
             fontSize={12}
-            fill="#2C5E8A"
+            fill={EDTA_BLUE}
           >
             Blue Solution
           </text>
@@ -744,7 +747,7 @@ export function SofteningColumnsSketch() {
       seed={37}
       draw={drawSofteningColumns}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={11}>
+        <g fontFamily="var(--font-sans)" fontSize={11}>
           {/* Left Panel Labels */}
           <text
             x={122}
@@ -1116,7 +1119,7 @@ export function BoilerScaleVsOzonationSketch() {
       seed={53}
       draw={drawBoilerScaleVsOzonation}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={11}>
+        <g fontFamily="var(--font-sans)" fontSize={11}>
           {/* Left Panel Labels */}
           <text
             x={154}
@@ -1450,7 +1453,7 @@ export function LimeSodaProcessSketch() {
       draw={drawLimeSodaProcess}
       brushPaths={LIME_SODA_BRUSH_PATHS}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={10.5}>
+        <g fontFamily="var(--font-sans)" fontSize={10.5}>
           {/* Left Panel */}
           <text
             x={158}
@@ -1869,7 +1872,7 @@ export function BoilerCorrosionSketch() {
       draw={drawBoilerCorrosion}
       brushPaths={BOILER_CORROSION_BRUSH_PATHS}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={10.5}>
+        <g fontFamily="var(--font-sans)" fontSize={10.5}>
           {/* Zone 1 */}
           <text
             x={116}
@@ -2177,7 +2180,7 @@ export function ChlorinationDisinfectionSketch() {
       draw={drawChlorinationDisinfection}
       brushPaths={CHLORINATION_BRUSH_PATHS}
       labels={
-        <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={10.5}>
+        <g fontFamily="var(--font-sans)" fontSize={10.5}>
           {/* Left Sources */}
           <text
             x={94}

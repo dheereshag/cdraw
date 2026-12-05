@@ -1,3 +1,9 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Alert02Icon,
+  FlameIcon,
+  ShieldCheckIcon,
+} from "@hugeicons/core-free-icons";
 import {
   Accordion,
   AccordionContent,
@@ -16,7 +22,6 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
-import { AlertTriangle, Flame, ShieldCheck } from "lucide-react";
 import {
   BoilerCorrosionSketch,
   BoilerScaleVsOzonationSketch,
@@ -64,14 +69,24 @@ export function BoilersDisinfection({
   return (
     <div className="flex flex-col gap-6">
       {isVisible("boiler-feed-water") ? (
-        <section id="boiler-feed-water" className="scroll-mt-20">
+        <section
+          id="boiler-feed-water"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">Section 5</Badge>
-                <Flame className="size-4 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={FlameIcon}
+                  className="size-4 text-muted-foreground"
+                />
               </div>
-              <CardTitle>Boiler Feed Water &amp; Boiler Troubles</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  Boiler Feed Water &amp; Boiler Troubles
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Requirements for industrial steam generation and the chemical
                 consequences of untreated feed water.
@@ -79,7 +94,7 @@ export function BoilersDisinfection({
             </CardHeader>
             <CardContent className="flex flex-col gap-6">
               <Alert variant="destructive">
-                <AlertTriangle />
+                <HugeiconsIcon icon={Alert02Icon} />
                 <AlertTitle>Essential Requirements</AlertTitle>
                 <AlertDescription>
                   Boiler feed water must be free from turbidity, oil, dissolved
@@ -188,14 +203,24 @@ export function BoilersDisinfection({
       ) : null}
 
       {isVisible("disinfection") ? (
-        <section id="disinfection" className="scroll-mt-20">
+        <section
+          id="disinfection"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">Section 6</Badge>
-                <ShieldCheck className="size-4 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={ShieldCheckIcon}
+                  className="size-4 text-muted-foreground"
+                />
               </div>
-              <CardTitle>Disinfection (Removal of Microorganisms)</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  Disinfection (Removal of Microorganisms)
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Destroys disease-causing pathogens remaining after coagulation,
                 sedimentation, and filtration.

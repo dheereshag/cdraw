@@ -1,3 +1,10 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  DropletsIcon,
+  FlaskConicalIcon,
+  InformationCircleIcon,
+  ScaleIcon,
+} from "@hugeicons/core-free-icons";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -10,7 +17,6 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
-import { Droplets, FlaskConical, Info, Scale } from "lucide-react";
 import { EdtaTitrationSketch, WaterGeometrySketch } from "./Unit3Sketches";
 
 interface WaterPropertiesHardnessProps {
@@ -149,14 +155,24 @@ export function WaterPropertiesHardness({
   return (
     <div className="flex flex-col gap-6">
       {isVisible("water-structure") ? (
-        <section id="water-structure" className="scroll-mt-20">
+        <section
+          id="water-structure"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">Section 1</Badge>
-                <Droplets className="size-4 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={DropletsIcon}
+                  className="size-4 text-muted-foreground"
+                />
               </div>
-              <CardTitle>Structure &amp; Physical Properties of Water</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  Structure &amp; Physical Properties of Water
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Water (<Math tex="\text{H}_2\text{O}" />) is a polar molecule
                 composed of two hydrogen atoms covalently bonded to one oxygen
@@ -196,7 +212,7 @@ export function WaterPropertiesHardness({
               <WaterGeometrySketch />
 
               <div className="flex flex-col gap-2">
-                <h3 className="text-sm font-semibold">
+                <h3 className="text-base font-semibold">
                   Physical Properties of Water
                 </h3>
                 <DataTable
@@ -213,15 +229,23 @@ export function WaterPropertiesHardness({
       ) : null}
 
       {isVisible("hard-soft-water") ? (
-        <section id="hard-soft-water" className="scroll-mt-20">
+        <section
+          id="hard-soft-water"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">Section 2</Badge>
-                <Scale className="size-4 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={ScaleIcon}
+                  className="size-4 text-muted-foreground"
+                />
               </div>
               <CardTitle>
-                Hard Water vs. Soft Water &amp; Types of Hardness
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  Hard Water vs. Soft Water &amp; Types of Hardness
+                </h2>
               </CardTitle>
               <CardDescription>
                 <strong className="font-semibold text-foreground">
@@ -247,57 +271,49 @@ export function WaterPropertiesHardness({
               <div className="flex flex-col gap-4">
                 <h3 className="text-base font-semibold">Types of Hardness</h3>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <Card className="bg-muted/20">
-                    <CardHeader className="flex flex-col gap-1 pb-2">
-                      <Badge variant="outline" className="w-fit">
-                        1. Temporary (Carbonate) Hardness
-                      </Badge>
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-3 text-sm">
-                      <p>
-                        <strong className="font-semibold">Cause:</strong>{" "}
-                        Dissolved <strong>bicarbonates</strong> of calcium and
-                        magnesium—<Math tex="\text{Ca(HCO}_3)_2" /> and{" "}
-                        <Math tex="\text{Mg(HCO}_3)_2" />.
-                      </p>
-                      <p>
-                        <strong className="font-semibold">Removal:</strong>{" "}
-                        Inexpensive; easily removed by <strong>boiling</strong>,
-                        which precipitates insoluble salts that are filtered off:
-                      </p>
-                      <FormulaBlock
-                        label="Boiling Precipitation"
-                        tex="\text{Mg(HCO}_3)_2 \xrightarrow{\Delta} \text{Mg(OH)}_2 \downarrow"
-                      />
-                    </CardContent>
-                  </Card>
+                  <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/35 p-4 text-sm">
+                    <Badge variant="outline" className="w-fit">
+                      1. Temporary (Carbonate) Hardness
+                    </Badge>
+                    <p>
+                      <strong className="font-semibold">Cause:</strong>{" "}
+                      Dissolved <strong>bicarbonates</strong> of calcium and
+                      magnesium—<Math tex="\text{Ca(HCO}_3)_2" /> and{" "}
+                      <Math tex="\text{Mg(HCO}_3)_2" />.
+                    </p>
+                    <p>
+                      <strong className="font-semibold">Removal:</strong>{" "}
+                      Inexpensive; easily removed by <strong>boiling</strong>,
+                      which precipitates insoluble salts that are filtered off:
+                    </p>
+                    <FormulaBlock
+                      label="Boiling Precipitation"
+                      tex="\text{Mg(HCO}_3)_2 \xrightarrow{\Delta} \text{Mg(OH)}_2 \downarrow"
+                    />
+                  </div>
 
-                  <Card className="bg-muted/20">
-                    <CardHeader className="flex flex-col gap-1 pb-2">
-                      <Badge variant="outline" className="w-fit">
-                        2. Permanent (Non-Carbonate) Hardness
-                      </Badge>
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-3 text-sm">
-                      <p>
-                        <strong className="font-semibold">Cause:</strong>{" "}
-                        Dissolved <strong>chlorides</strong> (
-                        <Math tex="\text{Cl}^-" />
-                        ), <strong>sulphates</strong> (
-                        <Math tex="\text{SO}_4^{2-}" />
-                        ), and <strong>nitrates</strong> (
-                        <Math tex="\text{NO}_3^-" />) of{" "}
-                        <Math tex="\text{Ca}^{2+}" /> and{" "}
-                        <Math tex="\text{Mg}^{2+}" />.
-                      </p>
-                      <p>
-                        <strong className="font-semibold">Removal:</strong>{" "}
-                        Cannot be removed by boiling; requires more expensive
-                        chemical treatments (e.g., washing soda, lime-soda,
-                        zeolite, or ion-exchange).
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/35 p-4 text-sm">
+                    <Badge variant="outline" className="w-fit">
+                      2. Permanent (Non-Carbonate) Hardness
+                    </Badge>
+                    <p>
+                      <strong className="font-semibold">Cause:</strong>{" "}
+                      Dissolved <strong>chlorides</strong> (
+                      <Math tex="\text{Cl}^-" />
+                      ), <strong>sulphates</strong> (
+                      <Math tex="\text{SO}_4^{2-}" />
+                      ), and <strong>nitrates</strong> (
+                      <Math tex="\text{NO}_3^-" />) of{" "}
+                      <Math tex="\text{Ca}^{2+}" /> and{" "}
+                      <Math tex="\text{Mg}^{2+}" />.
+                    </p>
+                    <p>
+                      <strong className="font-semibold">Removal:</strong>{" "}
+                      Cannot be removed by boiling; requires more expensive
+                      chemical treatments (e.g., washing soda, lime-soda,
+                      zeolite, or ion-exchange).
+                    </p>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -306,14 +322,24 @@ export function WaterPropertiesHardness({
       ) : null}
 
       {isVisible("estimation-units") ? (
-        <section id="estimation-units" className="scroll-mt-20">
+        <section
+          id="estimation-units"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">Section 3</Badge>
-                <FlaskConical className="size-4 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={FlaskConicalIcon}
+                  className="size-4 text-muted-foreground"
+                />
               </div>
-              <CardTitle>Estimation &amp; Units of Hardness</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  Estimation &amp; Units of Hardness
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Quantitative estimation via titration and universal expression
                 in <Math tex="\text{CaCO}_3" /> equivalents.
@@ -372,7 +398,7 @@ export function WaterPropertiesHardness({
                   B. <Math tex="\text{CaCO}_3" /> Equivalents
                 </h3>
                 <Alert>
-                  <Info />
+                  <HugeiconsIcon icon={InformationCircleIcon} />
                   <AlertTitle>
                     Why <Math tex="\text{CaCO}_3" /> Equivalents?
                   </AlertTitle>

@@ -1,12 +1,14 @@
 import * as React from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Math } from "@/components/study/MathBlock";
 import {
   QuickReviewQuiz,
   type QuizQuestion,
 } from "@/components/study/QuickReviewQuiz";
 import type { TocSection } from "@/components/study/StudyShell";
-import { Search } from "lucide-react";
 import { BoilersDisinfection } from "./BoilersDisinfection";
 import { SofteningMethods } from "./SofteningMethods";
 import { WaterPropertiesHardness } from "./WaterPropertiesHardness";
@@ -166,26 +168,35 @@ function getMatchingSofteningTab(
   return "lime-soda";
 }
 
-interface Unit3ViewProps {
-  searchQuery?: string;
+export function getVisibleUnit3SectionIds(query: string): string[] {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return UNIT_3_SECTIONS.map((s) => s.id);
+  }
+  return UNIT_3_SECTIONS.filter((sec) => {
+    const titleMatch = sec.title.toLowerCase().includes(normalizedQuery);
+    const contentMatch =
+      SECTION_SEARCH_INDEX[sec.id]?.includes(normalizedQuery) ?? false;
+    return titleMatch || contentMatch;
+  }).map((s) => s.id);
 }
 
-export function Unit3View({ searchQuery = "" }: Unit3ViewProps) {
+interface Unit3ViewProps {
+  searchQuery?: string;
+  onClearSearch?: () => void;
+}
+
+export function Unit3View({
+  searchQuery = "",
+  onClearSearch,
+}: Unit3ViewProps) {
   const deferredQuery = React.useDeferredValue(searchQuery);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
 
-  const visibleSections = React.useMemo(() => {
-    if (!normalizedQuery) {
-      return new Set(UNIT_3_SECTIONS.map((s) => s.id));
-    }
-    const matching = UNIT_3_SECTIONS.filter((sec) => {
-      const titleMatch = sec.title.toLowerCase().includes(normalizedQuery);
-      const contentMatch =
-        SECTION_SEARCH_INDEX[sec.id]?.includes(normalizedQuery) ?? false;
-      return titleMatch || contentMatch;
-    }).map((s) => s.id);
-    return new Set(matching);
-  }, [normalizedQuery]);
+  const visibleSections = React.useMemo(
+    () => new Set(getVisibleUnit3SectionIds(deferredQuery)),
+    [deferredQuery]
+  );
 
   const showWaterProperties =
     visibleSections.has("water-structure") ||
@@ -203,13 +214,26 @@ export function Unit3View({ searchQuery = "" }: Unit3ViewProps) {
     <div className="flex flex-col gap-6">
       {!hasAnyMatch ? (
         <Alert>
-          <Search />
+          <HugeiconsIcon icon={Search01Icon} />
           <AlertTitle>No matching topics</AlertTitle>
-          <AlertDescription>
-            No sections in Unit 3 matched &ldquo;{searchQuery}&rdquo;. Try
-            clearing the filter or searching for terms like &ldquo;EDTA&rdquo;,
-            &ldquo;zeolite&rdquo;, &ldquo;scale&rdquo;, or
-            &ldquo;ozonation&rdquo;.
+          <AlertDescription className="gap-3">
+            <p>
+              No sections in Unit 3 matched &ldquo;{searchQuery}&rdquo;. Try
+              clearing the filter or searching for terms like &ldquo;EDTA&rdquo;,
+              &ldquo;zeolite&rdquo;, &ldquo;scale&rdquo;, or
+              &ldquo;ozonation&rdquo;.
+            </p>
+            {onClearSearch ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onClearSearch}
+              >
+                <HugeiconsIcon icon={Cancel01Icon} data-icon="inline-start" />
+                Clear filter
+              </Button>
+            ) : null}
           </AlertDescription>
         </Alert>
       ) : null}
@@ -229,10 +253,17 @@ export function Unit3View({ searchQuery = "" }: Unit3ViewProps) {
       ) : null}
 
       {showQuickReview ? (
-        <section id="quick-review" className="scroll-mt-20">
+        <section
+          id="quick-review"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20 flex flex-col gap-4"
+        >
+          <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+            7. Quick Review Questions
+          </h2>
           <QuickReviewQuiz
-            title="7. Quick Review Questions"
+            title="Unit 3 Quick Review"
             questions={UNIT_3_QUIZ_QUESTIONS}
+            storageKey="chemnotes-quiz-unit3"
           />
         </section>
       ) : null}

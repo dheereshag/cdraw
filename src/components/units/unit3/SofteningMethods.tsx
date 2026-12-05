@@ -1,4 +1,10 @@
 import * as React from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Alert02Icon,
+  CheckmarkCircle02Icon,
+  FilterIcon,
+} from "@hugeicons/core-free-icons";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -12,7 +18,6 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/study/DataTable";
 import { FormulaBlock, Math } from "@/components/study/MathBlock";
-import { AlertTriangle, CheckCircle2, Filter } from "lucide-react";
 import {
   LimeSodaProcessSketch,
   SofteningColumnsSketch,
@@ -67,20 +72,34 @@ export function SofteningMethods({
   defaultTab = "lime-soda",
 }: SofteningMethodsProps) {
   const [activeTab, setActiveTab] = React.useState<string>(defaultTab);
+  const prevDefaultTabRef = React.useRef(defaultTab);
 
   React.useEffect(() => {
-    setActiveTab(defaultTab);
+    if (prevDefaultTabRef.current !== defaultTab) {
+      prevDefaultTabRef.current = defaultTab;
+      setActiveTab(defaultTab);
+    }
   }, [defaultTab]);
 
   return (
-    <section id="softening-methods" className="scroll-mt-20">
+    <section
+      id="softening-methods"
+      className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+    >
       <Card>
         <CardHeader className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">Section 4</Badge>
-            <Filter className="size-4 text-muted-foreground" />
+            <HugeiconsIcon
+              icon={FilterIcon}
+              className="size-4 text-muted-foreground"
+            />
           </div>
-          <CardTitle>Water Softening Methods</CardTitle>
+          <CardTitle>
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+              Water Softening Methods
+            </h2>
+          </CardTitle>
           <CardDescription>
             Industrial and domestic methods for removing{" "}
             <Math tex="\text{Ca}^{2+}" /> and <Math tex="\text{Mg}^{2+}" />{" "}
@@ -93,12 +112,23 @@ export function SofteningMethods({
             onValueChange={setActiveTab}
             className="flex flex-col gap-4"
           >
-            <TabsList className="h-auto w-full flex-wrap sm:w-fit">
-              <TabsTrigger value="lime-soda">A. Lime-Soda Process</TabsTrigger>
-              <TabsTrigger value="zeolite">
+            <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
+              <TabsTrigger
+                value="lime-soda"
+                className="h-auto flex-initial px-2.5 py-1.5"
+              >
+                A. Lime-Soda Process
+              </TabsTrigger>
+              <TabsTrigger
+                value="zeolite"
+                className="h-auto flex-initial px-2.5 py-1.5"
+              >
                 B. Zeolite (Permutit) Process
               </TabsTrigger>
-              <TabsTrigger value="ion-exchange">
+              <TabsTrigger
+                value="ion-exchange"
+                className="h-auto flex-initial px-2.5 py-1.5"
+              >
                 C. Ion-Exchange Resin Method
               </TabsTrigger>
             </TabsList>
@@ -124,7 +154,7 @@ export function SofteningMethods({
               />
 
               <div className="flex flex-col gap-2 rounded-lg border bg-muted/30 p-4">
-                <h4 className="text-sm font-semibold">Equipment</h4>
+                <h3 className="text-base font-semibold">Equipment</h3>
                 <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm">
                   <li>
                     <strong>Cold:</strong> Inner mixing chamber with rotating
@@ -142,7 +172,7 @@ export function SofteningMethods({
 
               <div className="grid gap-4 md:grid-cols-2">
                 <Alert>
-                  <CheckCircle2 />
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} />
                   <AlertTitle>Advantages</AlertTitle>
                   <AlertDescription>
                     Economical; alkaline treated water reduces corrosion and
@@ -151,7 +181,7 @@ export function SofteningMethods({
                 </Alert>
 
                 <Alert variant="destructive">
-                  <AlertTriangle />
+                  <HugeiconsIcon icon={Alert02Icon} />
                   <AlertTitle>Disadvantages</AlertTitle>
                   <AlertDescription>
                     Requires skilled supervision; sludge disposal is a major
@@ -196,7 +226,7 @@ export function SofteningMethods({
               <Separator />
 
               <div className="flex flex-col gap-3">
-                <h4 className="text-sm font-semibold">Softening Reactions</h4>
+                <h3 className="text-base font-semibold">Softening Reactions</h3>
                 <p className="text-sm text-muted-foreground">
                   Hard water percolates through the zeolite bed, exchanging{" "}
                   <Math tex="\text{Na}^+" /> for{" "}
@@ -213,7 +243,7 @@ export function SofteningMethods({
               </div>
 
               <div className="flex flex-col gap-3">
-                <h4 className="text-sm font-semibold">Regeneration</h4>
+                <h3 className="text-base font-semibold">Regeneration</h3>
                 <p className="text-sm text-muted-foreground">
                   Exhausted zeolite (<Math tex="\text{CaZe}/\text{MgZe}" />) is
                   reclaimed using concentrated{" "}
@@ -232,7 +262,7 @@ export function SofteningMethods({
 
               <div className="grid gap-4 md:grid-cols-2">
                 <Alert>
-                  <CheckCircle2 />
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} />
                   <AlertTitle>Advantages</AlertTitle>
                   <AlertDescription>
                     Low residual hardness (<Math tex="\sim 10\text{ ppm}" />),
@@ -242,7 +272,7 @@ export function SofteningMethods({
                 </Alert>
 
                 <Alert variant="destructive">
-                  <AlertTriangle />
+                  <HugeiconsIcon icon={Alert02Icon} />
                   <AlertTitle>Limitations</AlertTitle>
                   <AlertDescription>
                     <ul className="flex list-disc flex-col gap-1 pl-4">
@@ -336,7 +366,7 @@ export function SofteningMethods({
 
               <div className="grid gap-4 md:grid-cols-2">
                 <Alert>
-                  <CheckCircle2 />
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} />
                   <AlertTitle>Advantages</AlertTitle>
                   <AlertDescription>
                     Can treat highly acidic or alkaline water; produces
@@ -346,7 +376,7 @@ export function SofteningMethods({
                 </Alert>
 
                 <Alert variant="destructive">
-                  <AlertTriangle />
+                  <HugeiconsIcon icon={Alert02Icon} />
                   <AlertTitle>Disadvantages</AlertTitle>
                   <AlertDescription>
                     Expensive chemicals and equipment; turbidity reduces
