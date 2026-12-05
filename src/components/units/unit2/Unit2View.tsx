@@ -1,13 +1,22 @@
-import { useDeferredValue } from "react";
+import { useDeferredValue, useMemo } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
   QuickReviewQuiz,
   type QuizQuestion,
 } from "@/components/study/QuickReviewQuiz";
 import type { TocSection } from "@/components/study/StudyShell";
-import { hasPart1Match, Part1Nanotechnology } from "./Part1Nanotechnology";
-import { hasPart2Match, Part2Polymers } from "./Part2Polymers";
+import {
+  hasPart1Match,
+  PART1_SECTION_KEYWORDS,
+  Part1Nanotechnology,
+} from "./Part1Nanotechnology";
+import {
+  hasPart2Match,
+  PART2_SECTION_KEYWORDS,
+  Part2Polymers,
+} from "./Part2Polymers";
 
 export const UNIT_2_SECTIONS: TocSection[] = [
   {
@@ -134,29 +143,78 @@ const UNIT_2_QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-interface Unit2ViewProps {
-  searchQuery?: string;
+function matchesQuery(query: string, text: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  return text.toLowerCase().includes(q);
 }
 
-export function Unit2View({ searchQuery = "" }: Unit2ViewProps) {
+function filterQuizQuestions(query: string): QuizQuestion[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return UNIT_2_QUIZ_QUESTIONS;
+  return UNIT_2_QUIZ_QUESTIONS.filter((item) => {
+    const text = [
+      typeof item.question === "string" ? item.question : "",
+      ...item.options.map((o) => (typeof o.label === "string" ? o.label : "")),
+      typeof item.explanation === "string" ? item.explanation : "",
+      "quick review quiz questions",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return text.includes(q);
+  });
+}
+
+export function getVisibleUnit2SectionIds(query: string): string[] {
+  const q = query.trim();
+  if (!q) {
+    return UNIT_2_SECTIONS.map((sec) => sec.id);
+  }
+
+  const sectionMatchers: Record<string, boolean> = {
+    "nano-fundamentals": matchesQuery(q, PART1_SECTION_KEYWORDS.fundamentals),
+    "nano-classification": matchesQuery(
+      q,
+      PART1_SECTION_KEYWORDS.classification
+    ),
+    "nano-properties": matchesQuery(q, PART1_SECTION_KEYWORDS.properties),
+    "nano-applications": matchesQuery(q, PART1_SECTION_KEYWORDS.applications),
+    "polymer-fundamentals": matchesQuery(q, PART2_SECTION_KEYWORDS.fundamentals),
+    "polymer-classification": matchesQuery(
+      q,
+      PART2_SECTION_KEYWORDS.classification
+    ),
+    "polymer-properties": matchesQuery(q, PART2_SECTION_KEYWORDS.properties),
+    "polymer-applications": matchesQuery(q, PART2_SECTION_KEYWORDS.generalApps),
+    "biodegradable-polymers": matchesQuery(
+      q,
+      PART2_SECTION_KEYWORDS.biodegradable
+    ),
+    "unit2-quiz": filterQuizQuestions(q).length > 0,
+  };
+
+  return UNIT_2_SECTIONS.filter((sec) => sectionMatchers[sec.id]).map(
+    (sec) => sec.id
+  );
+}
+
+interface Unit2ViewProps {
+  searchQuery?: string;
+  onClearSearch?: () => void;
+}
+
+export function Unit2View({
+  searchQuery = "",
+  onClearSearch,
+}: Unit2ViewProps) {
   const deferredQuery = useDeferredValue(searchQuery);
-  const q = deferredQuery.trim().toLowerCase();
   const hasPart1 = hasPart1Match(deferredQuery);
   const hasPart2 = hasPart2Match(deferredQuery);
 
-  const filteredQuestions = q
-    ? UNIT_2_QUIZ_QUESTIONS.filter((item) => {
-        const text = [
-          typeof item.question === "string" ? item.question : "",
-          ...item.options.map((o) => (typeof o.label === "string" ? o.label : "")),
-          typeof item.explanation === "string" ? item.explanation : "",
-          "quick review quiz questions",
-        ]
-          .join(" ")
-          .toLowerCase();
-        return text.includes(q);
-      })
-    : UNIT_2_QUIZ_QUESTIONS;
+  const filteredQuestions = useMemo(
+    () => filterQuizQuestions(deferredQuery),
+    [deferredQuery]
+  );
 
   const hasQuiz = filteredQuestions.length > 0;
 
@@ -164,9 +222,22 @@ export function Unit2View({ searchQuery = "" }: Unit2ViewProps) {
     return (
       <Alert>
         <AlertTitle>No matching topics</AlertTitle>
-        <AlertDescription>
-          No sections or review questions in Unit 2 match &ldquo;{searchQuery}
-          &rdquo;. Try clearing or broadening your search filter.
+        <AlertDescription className="gap-2.5">
+          <p>
+            No sections or review questions in Unit 2 match &ldquo;
+            {deferredQuery.trim() || searchQuery}&rdquo;. Try clearing or
+            broadening your search filter.
+          </p>
+          {onClearSearch ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onClearSearch}
+            >
+              Clear filter
+            </Button>
+          ) : null}
         </AlertDescription>
       </Alert>
     );
@@ -174,23 +245,27 @@ export function Unit2View({ searchQuery = "" }: Unit2ViewProps) {
 
   return (
     <div className="flex flex-col gap-10">
-      {hasPart1 ? <Part1Nanotechnology searchQuery={searchQuery} /> : null}
+      {hasPart1 ? <Part1Nanotechnology searchQuery={deferredQuery} /> : null}
 
       {hasPart1 && hasPart2 ? <Separator /> : null}
 
-      {hasPart2 ? <Part2Polymers searchQuery={searchQuery} /> : null}
+      {hasPart2 ? <Part2Polymers searchQuery={deferredQuery} /> : null}
 
       {(hasPart1 || hasPart2) && hasQuiz ? <Separator /> : null}
 
       {hasQuiz ? (
-        <section id="unit2-quiz" className="flex flex-col gap-4 scroll-mt-20">
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+        <section
+          id="unit2-quiz"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
+          <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
             Quick Review Questions
           </h2>
 
           <QuickReviewQuiz
             title="Unit 2 Quick Review"
             questions={filteredQuestions}
+            storageKey="chemnotes-quiz-unit2"
           />
         </section>
       ) : null}

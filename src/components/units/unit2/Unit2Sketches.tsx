@@ -197,7 +197,7 @@ export function NanomaterialDimensionsSketch() {
       seed={101}
       draw={drawNanomaterialDimensions}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* 0D */}
           <text x="92" y="38" textAnchor="middle" fontSize="15" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             0D
@@ -431,7 +431,7 @@ export function PolymerArchitecturesSketch() {
       seed={202}
       draw={drawPolymerArchitectures}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* Top functionality labels */}
           <text x="125" y="34" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             f = 1 (Monofunctional)
@@ -662,7 +662,7 @@ export function ThermoplasticVsThermosetSketch() {
       seed={303}
       draw={drawThermoplasticVsThermoset}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* Left: Thermoplastic */}
           <text x="182" y="38" textAnchor="middle" fontSize="14.5" fontWeight="700" fill={SKETCH_COLORS.sumi}>
             Thermoplastic
@@ -827,7 +827,7 @@ export function CrystallinityAndPhaSketch() {
       seed={404}
       draw={drawCrystallinityAndPha}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* Left Panel Labels */}
           <text x="174" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.sumi}>
             Semi-Crystalline Polymer
@@ -1051,7 +1051,7 @@ export function NanoelectronicsSketch() {
       draw={drawNanoelectronics}
       brushPaths={NANOELECTRONICS_BRUSH_PATHS}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* Left panel */}
           <text x="182" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             Ballistic Electron Transport
@@ -1239,7 +1239,7 @@ export function NanomedicineDeliverySketch() {
       draw={drawNanomedicineDelivery}
       brushPaths={NANOMEDICINE_BRUSH_PATHS}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* Left panel */}
           <text x="154" y="38" textAnchor="middle" fontSize="14" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             Nanocarriers (1–100 nm)
@@ -1407,7 +1407,7 @@ export function NanosensorTransductionSketch() {
       draw={drawNanosensorTransduction}
       brushPaths={NANOSENSOR_BRUSH_PATHS}
       labels={
-        <g fontFamily="inherit">
+        <g fontFamily="var(--font-sans)">
           {/* Stage 1 */}
           <text x="91" y="38" textAnchor="middle" fontSize="13" fontWeight="700" fill={SKETCH_COLORS.vermillion}>
             1. Target Analyte

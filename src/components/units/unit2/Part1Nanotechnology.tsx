@@ -1,3 +1,4 @@
+import * as React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Accordion,
@@ -185,7 +186,7 @@ export function hasPart1Match(searchQuery: string): boolean {
   );
 }
 
-export function Part1Nanotechnology({
+export const Part1Nanotechnology = React.memo(function Part1Nanotechnology({
   searchQuery = "",
 }: Part1NanotechnologyProps) {
   const showFundamentals = matchesQuery(
@@ -220,12 +221,15 @@ export function Part1Nanotechnology({
   return (
     <div className="flex flex-col gap-8">
       {showFundamentals ? (
-        <section id="nano-fundamentals" className="flex flex-col gap-4 scroll-mt-20">
+        <section
+          id="nano-fundamentals"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 1</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Fundamentals of Nanotechnology
-            </h3>
+            </h2>
           </div>
 
           <Card>
@@ -258,22 +262,21 @@ export function Part1Nanotechnology({
               <Separator />
 
               <div className="flex flex-col gap-3">
-                <h4 className="font-semibold">Core Principles</h4>
+                <h3 className="text-base font-semibold">Core Principles</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {CORE_PRINCIPLES.map((principle) => (
-                    <Card key={principle.number} className="bg-muted/30">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="flex items-center gap-2 text-base">
-                          <Badge variant="outline">{principle.number}</Badge>
-                          <span>{principle.title}</span>
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {principle.description}
-                        </p>
-                      </CardContent>
-                    </Card>
+                    <div
+                      key={principle.number}
+                      className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4"
+                    >
+                      <div className="flex items-center gap-2 text-base font-semibold leading-snug">
+                        <Badge variant="outline">{principle.number}</Badge>
+                        <span>{principle.title}</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {principle.description}
+                      </p>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -283,12 +286,15 @@ export function Part1Nanotechnology({
       ) : null}
 
       {showClassification ? (
-        <section id="nano-classification" className="flex flex-col gap-4 scroll-mt-20">
+        <section
+          id="nano-classification"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 2</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Classification of Nanomaterials
-            </h3>
+            </h2>
           </div>
 
           <Card>
@@ -365,84 +371,78 @@ export function Part1Nanotechnology({
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div className="grid gap-4 md:grid-cols-2">
-                <Card className="bg-muted/30">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base">
+                <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/35 p-4">
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-base font-semibold">
                       Carbon-Based Nanomaterials
-                    </CardTitle>
-                    <CardDescription>
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
                       Allotropes prized for high strength, thermal/chemical
                       stability, and unique electronic properties.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="flex flex-col gap-2 text-sm">
-                      <li>
-                        <em>Fullerenes (0D):</em> Spherical structures (e.g.,
-                        buckyballs, <Math tex="\text{C}_{60}" />); used in drug
-                        delivery and imaging.
-                      </li>
-                      <li>
-                        <em>Carbon Nanotubes / CNTs (1D):</em> Cylindrical
-                        single-walled (SWCNTs) and multi-walled (MWCNTs); high
-                        strength and conductivity; used in electronics,
-                        composites, and energy storage.
-                      </li>
-                      <li>
-                        <em>Graphene (2D):</em> Single layer of carbon atoms in
-                        a hexagonal lattice; exceptional electrical and
-                        mechanical properties; used in electronics, solar cells,
-                        and batteries.
-                      </li>
-                      <li>
-                        <em>Nanodiamonds (0D/3D):</em> Used in catalysis, drug
-                        delivery, and biomedical imaging.
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
+                    </p>
+                  </div>
+                  <ul className="flex flex-col gap-2 text-sm">
+                    <li>
+                      <em>Fullerenes (0D):</em> Spherical structures (e.g.,
+                      buckyballs, <Math tex="\text{C}_{60}" />); used in drug
+                      delivery and imaging.
+                    </li>
+                    <li>
+                      <em>Carbon Nanotubes / CNTs (1D):</em> Cylindrical
+                      single-walled (SWCNTs) and multi-walled (MWCNTs); high
+                      strength and conductivity; used in electronics,
+                      composites, and energy storage.
+                    </li>
+                    <li>
+                      <em>Graphene (2D):</em> Single layer of carbon atoms in
+                      a hexagonal lattice; exceptional electrical and
+                      mechanical properties; used in electronics, solar cells,
+                      and batteries.
+                    </li>
+                    <li>
+                      <em>Nanodiamonds (0D/3D):</em> Used in catalysis, drug
+                      delivery, and biomedical imaging.
+                    </li>
+                  </ul>
+                </div>
 
-                <Card className="bg-muted/30">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base">
+                <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/35 p-4">
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-base font-semibold">
                       Organic &amp; Polymeric Nanoparticles
-                    </CardTitle>
-                    <CardDescription>
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
                       Natural or synthetic polymer NPs used in drug delivery and
                       packaging.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="flex flex-col gap-2 text-sm">
-                      <li>
-                        <em>Nanospheres:</em> Matrix systems with uniform drug
-                        distribution.
-                      </li>
-                      <li>
-                        <em>Nanocapsules:</em> Reservoir systems with a drug
-                        core surrounded by a polymer membrane.
-                      </li>
-                      <li>
-                        <em>Polymeric Micelles:</em> Self-assembled structures
-                        with a hydrophobic core and hydrophilic corona for
-                        hydrophobic drugs.
-                      </li>
-                      <li>
-                        <em>Dendrimers:</em> Branched, tree-like polymer
-                        structures.
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
+                    </p>
+                  </div>
+                  <ul className="flex flex-col gap-2 text-sm">
+                    <li>
+                      <em>Nanospheres:</em> Matrix systems with uniform drug
+                      distribution.
+                    </li>
+                    <li>
+                      <em>Nanocapsules:</em> Reservoir systems with a drug
+                      core surrounded by a polymer membrane.
+                    </li>
+                    <li>
+                      <em>Polymeric Micelles:</em> Self-assembled structures
+                      with a hydrophobic core and hydrophilic corona for
+                      hydrophobic drugs.
+                    </li>
+                    <li>
+                      <em>Dendrimers:</em> Branched, tree-like polymer
+                      structures.
+                    </li>
+                  </ul>
+                </div>
               </div>
 
-              <Card className="bg-muted/30">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-base">
-                    Metal-Based Nanomaterials
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3 text-sm">
+              <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/35 p-4">
+                <h3 className="text-base font-semibold">
+                  Metal-Based Nanomaterials
+                </h3>
+                <div className="flex flex-col gap-3 text-sm">
                   <ul className="flex flex-col gap-2">
                     <li>
                       <em>Pure Metal NPs:</em> Single metal elements such as{" "}
@@ -492,8 +492,8 @@ export function Part1Nanotechnology({
                       </AccordionContent>
                     </AccordionItem>
                   </Accordion>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
 
               <Alert>
                 <AlertTitle>Quantum Dots (QDs)</AlertTitle>
@@ -508,12 +508,15 @@ export function Part1Nanotechnology({
       ) : null}
 
       {showProperties ? (
-        <section id="nano-properties" className="flex flex-col gap-4 scroll-mt-20">
+        <section
+          id="nano-properties"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 3</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Properties of Nano-scale Materials
-            </h3>
+            </h2>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -534,12 +537,15 @@ export function Part1Nanotechnology({
       ) : null}
 
       {showApplications ? (
-        <section id="nano-applications" className="flex flex-col gap-4 scroll-mt-20">
+        <section
+          id="nano-applications"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 4</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Major Applications &amp; Recent Innovations in Nanotechnology
-            </h3>
+            </h2>
           </div>
 
           <Tabs defaultValue="nanoelectronics" className="w-full">
@@ -576,9 +582,9 @@ export function Part1Nanotechnology({
                   </Alert>
 
                   <div className="flex flex-col gap-2">
-                    <h4 className="text-sm font-semibold">
+                    <h3 className="text-base font-semibold">
                       Device Types &amp; Components
-                    </h4>
+                    </h3>
                     <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
                       <li>
                         <strong className="text-foreground">
@@ -661,9 +667,9 @@ export function Part1Nanotechnology({
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                   <div className="flex flex-col gap-2">
-                    <h4 className="text-sm font-semibold">
+                    <h3 className="text-base font-semibold">
                       Targeted Drug Delivery
-                    </h4>
+                    </h3>
                     <p className="text-sm text-muted-foreground">
                       Drugs are encapsulated in or attached to nanocarriers to
                       target specific cells and minimize side effects:
@@ -868,4 +874,4 @@ export function Part1Nanotechnology({
       ) : null}
     </div>
   );
-}
+});

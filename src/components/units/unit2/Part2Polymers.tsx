@@ -1,3 +1,4 @@
+import * as React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Accordion,
@@ -56,7 +57,9 @@ export function hasPart2Match(searchQuery: string): boolean {
   );
 }
 
-export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
+export const Part2Polymers = React.memo(function Part2Polymers({
+  searchQuery = "",
+}: Part2PolymersProps) {
   const showFundamentals = matchesQuery(
     searchQuery,
     PART2_SECTION_KEYWORDS.fundamentals
@@ -97,13 +100,13 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
       {showFundamentals ? (
         <section
           id="polymer-fundamentals"
-          className="flex flex-col gap-4 scroll-mt-20"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
         >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 5</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Fundamentals of Polymers
-            </h3>
+            </h2>
           </div>
 
           <Card>
@@ -128,7 +131,7 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               <Separator />
 
               <div className="flex flex-col gap-2">
-                <h4 className="font-semibold">Historical Milestones</h4>
+                <h3 className="text-base font-semibold">Historical Milestones</h3>
                 <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
                   <li>
                     <em className="font-medium text-foreground">
@@ -165,9 +168,9 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
 
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
-                  <h4 className="font-semibold">
+                  <h3 className="text-base font-semibold">
                     Functionality of Monomers (<Math tex="f" />)
-                  </h4>
+                  </h3>
                   <p className="text-sm text-muted-foreground">
                     The number of bonds a monomer&apos;s repeating unit can form
                     with other monomers:
@@ -175,55 +178,43 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <Card className="bg-muted/30">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Badge variant="outline">
-                          <Math tex="f = 1" />
-                        </Badge>
-                        <span>Monofunctional</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">
-                        Causes chain termination; cannot form polymers.
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <div className="flex items-center gap-2 text-base font-semibold leading-snug">
+                      <Badge variant="outline">
+                        <Math tex="f = 1" />
+                      </Badge>
+                      <span>Monofunctional</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Causes chain termination; cannot form polymers.
+                    </p>
+                  </div>
 
-                  <Card className="bg-muted/30">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Badge variant="outline">
-                          <Math tex="f = 2" />
-                        </Badge>
-                        <span>Bifunctional</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">
-                        Forms <strong>linear polymers</strong> (thermoplastics).
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <div className="flex items-center gap-2 text-base font-semibold leading-snug">
+                      <Badge variant="outline">
+                        <Math tex="f = 2" />
+                      </Badge>
+                      <span>Bifunctional</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Forms <strong>linear polymers</strong> (thermoplastics).
+                    </p>
+                  </div>
 
-                  <Card className="bg-muted/30">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Badge variant="outline">
-                          <Math tex="f \ge 3" />
-                        </Badge>
-                        <span>Polyfunctional</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">
-                        Creates branching points, leading to{" "}
-                        <strong>cross-linked / network polymers</strong>{" "}
-                        (thermosets).
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <div className="flex items-center gap-2 text-base font-semibold leading-snug">
+                      <Badge variant="outline">
+                        <Math tex="f \ge 3" />
+                      </Badge>
+                      <span>Polyfunctional</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Creates branching points, leading to{" "}
+                      <strong>cross-linked / network polymers</strong>{" "}
+                      (thermosets).
+                    </p>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -236,13 +227,13 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
       {showClassification ? (
         <section
           id="polymer-classification"
-          className="flex flex-col gap-4 scroll-mt-20"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
         >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 6</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Classification of Polymers
-            </h3>
+            </h2>
           </div>
 
           <Card>
@@ -388,7 +379,7 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <h4 className="text-sm font-semibold">Synthesis</h4>
+                <h3 className="text-base font-semibold">Synthesis</h3>
                 <p className="text-sm text-muted-foreground">
                   Exothermic condensation polymerization of{" "}
                   <strong>phenol + formaldehyde</strong>:
@@ -452,13 +443,13 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
       {showProperties ? (
         <section
           id="polymer-properties"
-          className="flex flex-col gap-4 scroll-mt-20"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
         >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 7</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Key Polymer Properties
-            </h3>
+            </h2>
           </div>
 
           <Card>
@@ -499,7 +490,7 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               </Alert>
 
               <div className="flex flex-col gap-2">
-                <h4 className="text-sm font-semibold">Significance of DP</h4>
+                <h3 className="text-base font-semibold">Significance of DP</h3>
                 <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
                   <li>
                     As DP increases, mechanical properties (tensile strength,
@@ -530,9 +521,9 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <h4 className="text-sm font-semibold">
+                <h3 className="text-base font-semibold">
                   Factors Affecting Crystallinity
-                </h4>
+                </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="rounded-lg border bg-muted/30 p-3 text-sm">
                     <p className="mb-1 font-semibold">
@@ -572,9 +563,9 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               </div>
 
               <div className="flex flex-col gap-2">
-                <h4 className="text-sm font-semibold">
+                <h3 className="text-base font-semibold">
                   Measurement Techniques
-                </h4>
+                </h3>
                 <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
                   <li>
                     <strong className="text-foreground">
@@ -600,9 +591,9 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
               <Separator />
 
               <div className="flex flex-col gap-2">
-                <h4 className="text-sm font-semibold">
+                <h3 className="text-base font-semibold">
                   Crystalline vs. Amorphous Polymers
-                </h4>
+                </h3>
                 <DataTable
                   columns={[
                     { header: "Property" },
@@ -642,13 +633,13 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
       {showGeneralApps ? (
         <section
           id="polymer-applications"
-          className="flex flex-col gap-4 scroll-mt-20"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
         >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 8</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               General Applications of Polymers
-            </h3>
+            </h2>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -721,13 +712,13 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
       {showBiodegradable ? (
         <section
           id="biodegradable-polymers"
-          className="flex flex-col gap-4 scroll-mt-20"
+          className="study-section flex flex-col gap-4 scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
         >
           <div className="flex items-center gap-2">
             <Badge variant="secondary">Section 9</Badge>
-            <h3 className="text-lg font-semibold sm:text-xl">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
               Biodegradable Polymers (Recent Innovations)
-            </h3>
+            </h2>
           </div>
 
           <Card>
@@ -834,9 +825,9 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                   <div className="flex flex-col gap-3">
-                    <h4 className="text-sm font-semibold">
+                    <h3 className="text-base font-semibold">
                       Production Process
-                    </h4>
+                    </h3>
                     <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
                       <li>
                         <strong className="text-foreground">
@@ -945,4 +936,4 @@ export function Part2Polymers({ searchQuery = "" }: Part2PolymersProps) {
       ) : null}
     </div>
   );
-}
+});
