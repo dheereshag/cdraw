@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Math } from "@/components/study/MathBlock";
 import {
   QuickReviewQuiz,
@@ -82,10 +83,10 @@ const UNIT_1_QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       "Which of the following is NOT a unit operation in industrial chemistry?",
     options: [
-      { id: "a", label: "a) Filtration" },
-      { id: "b", label: "b) Distillation" },
-      { id: "c", label: "c) Oxidation" },
-      { id: "d", label: "d) Drying" },
+      { id: "a", label: "A) Filtration" },
+      { id: "b", label: "B) Distillation" },
+      { id: "c", label: "C) Oxidation" },
+      { id: "d", label: "D) Drying" },
     ],
     correctId: "c",
     explanation:
@@ -96,10 +97,10 @@ const UNIT_1_QUIZ_QUESTIONS: QuizQuestion[] = [
     question:
       "Which raw material is primarily used in the petrochemical industry?",
     options: [
-      { id: "a", label: "a) Iron ore" },
-      { id: "b", label: "b) Crude oil" },
-      { id: "c", label: "c) Limestone" },
-      { id: "d", label: "d) Bauxite" },
+      { id: "a", label: "A) Iron ore" },
+      { id: "b", label: "B) Crude oil" },
+      { id: "c", label: "C) Limestone" },
+      { id: "d", label: "D) Bauxite" },
     ],
     correctId: "b",
     explanation:
@@ -194,10 +195,10 @@ const UNIT_1_QUIZ_QUESTIONS: QuizQuestion[] = [
     id: "u1-q9",
     question: "What does CCUS stand for?",
     options: [
-      { id: "a", label: "a) Carbon Capture, Usage, and Storage" },
-      { id: "b", label: "b) Carbon Capture, Utilization, and Storage" },
-      { id: "c", label: "c) Carbon Control, Usage, and Safety" },
-      { id: "d", label: "d) Carbon Conservation, Utilization, and Safety" },
+      { id: "a", label: "A) Carbon Capture, Usage, and Storage" },
+      { id: "b", label: "B) Carbon Capture, Utilization, and Storage" },
+      { id: "c", label: "C) Carbon Control, Usage, and Safety" },
+      { id: "d", label: "D) Carbon Conservation, Utilization, and Safety" },
     ],
     correctId: "b",
     explanation:
@@ -207,17 +208,17 @@ const UNIT_1_QUIZ_QUESTIONS: QuizQuestion[] = [
     id: "u1-q10",
     question: "Which gas is primarily captured in CCUS technologies?",
     options: [
-      { id: "a", label: "a) Oxygen" },
-      { id: "b", label: "b) Nitrogen" },
+      { id: "a", label: "A) Oxygen" },
+      { id: "b", label: "B) Nitrogen" },
       {
         id: "c",
         label: (
           <>
-            c) Carbon Dioxide (<Math tex="\text{CO}_2" />)
+            C) Carbon Dioxide (<Math tex="\text{CO}_2" />)
           </>
         ),
       },
-      { id: "d", label: "d) Methane" },
+      { id: "d", label: "D) Methane" },
     ],
     correctId: "c",
     explanation:
@@ -232,10 +233,10 @@ const UNIT_1_QUIZ_QUESTIONS: QuizQuestion[] = [
       </>
     ),
     options: [
-      { id: "a", label: "a) Agriculture" },
-      { id: "b", label: "b) Transportation" },
-      { id: "c", label: "c) Power Generation" },
-      { id: "d", label: "d) Residential" },
+      { id: "a", label: "A) Agriculture" },
+      { id: "b", label: "B) Transportation" },
+      { id: "c", label: "C) Power Generation" },
+      { id: "d", label: "D) Residential" },
     ],
     correctId: "c",
     explanation:
@@ -243,29 +244,34 @@ const UNIT_1_QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-interface Unit1ViewProps {
-  searchQuery?: string;
+export function getVisibleUnit1SectionIds(query: string): string[] {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return UNIT_1_SECTIONS.map((s) => s.id);
+  }
+  return UNIT_1_SECTIONS.filter((sec) => {
+    const haystack = `${sec.title} ${
+      SECTION_KEYWORDS[sec.id] ?? ""
+    }`.toLowerCase();
+    return haystack.includes(normalizedQuery);
+  }).map((sec) => sec.id);
 }
 
-export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
-  const deferredQuery = React.useDeferredValue(searchQuery);
-  const normalizedQuery = deferredQuery.trim().toLowerCase();
+interface Unit1ViewProps {
+  searchQuery?: string;
+  onClearSearch?: () => void;
+}
 
-  const visibleSectionIds = React.useMemo(() => {
-    if (!normalizedQuery) {
-      return new Set(UNIT_1_SECTIONS.map((s) => s.id));
-    }
-    const matching = new Set<string>();
-    for (const sec of UNIT_1_SECTIONS) {
-      const haystack = `${sec.title} ${
-        SECTION_KEYWORDS[sec.id] ?? ""
-      }`.toLowerCase();
-      if (haystack.includes(normalizedQuery)) {
-        matching.add(sec.id);
-      }
-    }
-    return matching;
-  }, [normalizedQuery]);
+export function Unit1View({
+  searchQuery = "",
+  onClearSearch,
+}: Unit1ViewProps) {
+  const deferredQuery = React.useDeferredValue(searchQuery);
+
+  const visibleSectionIds = React.useMemo(
+    () => new Set(getVisibleUnit1SectionIds(deferredQuery)),
+    [deferredQuery]
+  );
 
   const isSectionVisible = React.useCallback(
     (id: string) => visibleSectionIds.has(id),
@@ -286,6 +292,17 @@ export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
               &ldquo;biofuels&rdquo;, &ldquo;CCUS&rdquo;, or &ldquo;green
               chemistry&rdquo;.
             </p>
+            {onClearSearch ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-2"
+                onClick={onClearSearch}
+              >
+                Clear filter
+              </Button>
+            ) : null}
           </AlertDescription>
         </Alert>
       ) : null}
@@ -295,13 +312,17 @@ export function Unit1View({ searchQuery = "" }: Unit1ViewProps) {
       <Part3GreenChemistryCCUS isSectionVisible={isSectionVisible} />
 
       {isSectionVisible("sec-10-quiz") ? (
-        <section id="sec-10-quiz" className="scroll-mt-20 flex flex-col gap-4">
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+        <section
+          id="sec-10-quiz"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20 flex flex-col gap-4"
+        >
+          <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug tracking-tight">
             Quick Review Questions
           </h2>
           <QuickReviewQuiz
             title="Unit 1 Quick Review Quiz"
             questions={UNIT_1_QUIZ_QUESTIONS}
+            storageKey="chemnotes-quiz-unit1"
           />
         </section>
       ) : null}

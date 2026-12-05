@@ -262,10 +262,17 @@ export function Part3GreenChemistryCCUS({
   return (
     <div className="flex flex-col gap-6">
       {showSec8 ? (
-        <section id="sec-8-green-chemistry" className="scroll-mt-20">
+        <section
+          id="sec-8-green-chemistry"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
-              <CardTitle>8. Environmental &amp; Green Chemistry</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  8. Environmental &amp; Green Chemistry
+                </h2>
+              </CardTitle>
               <CardDescription>
                 <InkHighlight type="underline">
                   <strong>Green Chemistry</strong>
@@ -285,7 +292,7 @@ export function Part3GreenChemistryCCUS({
                   {GREEN_PRINCIPLES.map((principle) => (
                     <div
                       key={principle.num}
-                      className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3.5"
+                      className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/35 p-3.5"
                     >
                       <div className="flex items-center gap-2">
                         <Badge variant="secondary">{principle.num}</Badge>
@@ -349,11 +356,16 @@ export function Part3GreenChemistryCCUS({
       ) : null}
 
       {showSec9 ? (
-        <section id="sec-9-ccus" className="scroll-mt-20">
+        <section
+          id="sec-9-ccus"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
               <CardTitle>
-                9. Carbon Capture, Utilization, and Storage (CCUS)
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  9. Carbon Capture, Utilization, and Storage (CCUS)
+                </h2>
               </CardTitle>
               <CardDescription>
                 <strong>CCUS</strong> is a suite of technologies that captures{" "}
@@ -407,7 +419,7 @@ export function Part3GreenChemistryCCUS({
                   {UTILIZATION_PATHWAYS.map((pathway) => (
                     <div
                       key={pathway.title}
-                      className="flex flex-col gap-1 rounded-lg border p-3.5"
+                      className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5"
                     >
                       <span className="text-sm font-semibold">
                         {pathway.title}
@@ -430,7 +442,7 @@ export function Part3GreenChemistryCCUS({
                   {CCUS_INNOVATIONS.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex flex-col gap-1 rounded-lg border bg-muted/20 p-3.5"
+                      className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5"
                     >
                       <span className="text-sm font-semibold">
                         {item.title}

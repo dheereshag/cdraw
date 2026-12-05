@@ -74,10 +74,17 @@ export function Part2FuelsEnergy({
   return (
     <div className="flex flex-col gap-6">
       {showSec6 ? (
-        <section id="sec-6-fuels" className="scroll-mt-20">
+        <section
+          id="sec-6-fuels"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
-              <CardTitle>6. Classification of Fuels</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  6. Classification of Fuels
+                </h2>
+              </CardTitle>
               <CardDescription>
                 <strong>Fuels</strong> are substances that release energy upon
                 combustion or chemical reaction. Fuel selection depends on
@@ -94,8 +101,8 @@ export function Part2FuelsEnergy({
                   </span>
                 </div>
                 <div className="grid gap-3 md:grid-cols-3">
-                  <div className="flex flex-col gap-1.5 rounded-lg border p-4">
-                    <h3 className="text-sm font-semibold">Coal (Solid)</h3>
+                  <div className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <h3 className="text-base font-semibold">Coal (Solid)</h3>
                     <p className="text-sm text-muted-foreground">
                       Composed of <Math tex="\text{C}" />,{" "}
                       <Math tex="\text{H}" />, <Math tex="\text{N}" />,{" "}
@@ -108,8 +115,8 @@ export function Part2FuelsEnergy({
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-1.5 rounded-lg border p-4">
-                    <h3 className="text-sm font-semibold">
+                  <div className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <h3 className="text-base font-semibold">
                       Petroleum / Crude Oil (Liquid)
                     </h3>
                     <p className="text-sm text-muted-foreground">
@@ -118,8 +125,8 @@ export function Part2FuelsEnergy({
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-1.5 rounded-lg border p-4">
-                    <h3 className="text-sm font-semibold">
+                  <div className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <h3 className="text-base font-semibold">
                       Natural Gas (Gas)
                     </h3>
                     <p className="text-sm text-muted-foreground">
@@ -148,22 +155,22 @@ export function Part2FuelsEnergy({
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-3">
-                  <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <h3 className="text-sm font-semibold">Biodiesel</h3>
+                  <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <h3 className="text-base font-semibold">Biodiesel</h3>
                     <p className="text-sm text-muted-foreground">
                       Made from vegetable oils, animal fats, or recycled cooking
                       oil.
                     </p>
                   </div>
-                  <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <h3 className="text-sm font-semibold">Bioethanol</h3>
+                  <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <h3 className="text-base font-semibold">Bioethanol</h3>
                     <p className="text-sm text-muted-foreground">
                       Alcohol fermented from cellulose/sugar-rich plants
                       (sugarcane, sugar beet, corn).
                     </p>
                   </div>
-                  <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <h3 className="text-sm font-semibold">Biomethanol</h3>
+                  <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-4">
+                    <h3 className="text-base font-semibold">Biomethanol</h3>
                     <p className="text-sm text-muted-foreground">
                       Produced from agricultural residues, forestry waste, and
                       organic waste.
@@ -220,7 +227,7 @@ export function Part2FuelsEnergy({
 
                   <TabsContent value="feedstock">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Coal-to-Liquid (CTL)
                         </span>
@@ -229,7 +236,7 @@ export function Part2FuelsEnergy({
                           South Africa).
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Gas-to-Liquid (GTL)
                         </span>
@@ -238,7 +245,7 @@ export function Part2FuelsEnergy({
                           Qatar).
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Biomass-to-Liquid (BTL)
                         </span>
@@ -247,7 +254,7 @@ export function Part2FuelsEnergy({
                           SNG.
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Waste-to-Fuel
                         </span>
@@ -260,14 +267,14 @@ export function Part2FuelsEnergy({
 
                   <TabsContent value="form">
                     <div className="grid gap-3 md:grid-cols-3">
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">Liquid</span>
                         <p className="text-sm text-muted-foreground">
                           Synthetic gasoline, diesel, jet fuel, methanol,
                           ethanol.
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">Gaseous</span>
                         <p className="text-sm text-muted-foreground">
                           Synthetic Natural Gas (SNG), hydrogen (
@@ -276,7 +283,7 @@ export function Part2FuelsEnergy({
                           ).
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">Solid</span>
                         <p className="text-sm text-muted-foreground">
                           Biomass/waste briquettes and pellets.
@@ -287,7 +294,7 @@ export function Part2FuelsEnergy({
 
                   <TabsContent value="method">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Fischer-Tropsch (FT) Process
                         </span>
@@ -297,7 +304,7 @@ export function Part2FuelsEnergy({
                           hydrocarbons (diesel, kerosene, lubricants, wax).
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Methanol-to-Gasoline (MTG)
                         </span>
@@ -305,14 +312,14 @@ export function Part2FuelsEnergy({
                           Converts methanol into high-octane gasoline.
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">Pyrolysis</span>
                         <p className="text-sm text-muted-foreground">
                           Thermal decomposition of biomass/plastics into bio-oil
                           or synthetic crude.
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Fermentation
                         </span>
@@ -326,7 +333,7 @@ export function Part2FuelsEnergy({
 
                   <TabsContent value="advanced">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Bio-synfuels
                         </span>
@@ -335,7 +342,7 @@ export function Part2FuelsEnergy({
                           ethanol).
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Electro-fuels (E-fuels)
                         </span>
@@ -345,7 +352,7 @@ export function Part2FuelsEnergy({
                           methanol/kerosene.
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Hydrogen-based Fuels
                         </span>
@@ -354,7 +361,7 @@ export function Part2FuelsEnergy({
                           cells or converted to ammonia/methanol.
                         </p>
                       </div>
-                      <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                      <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                         <span className="text-sm font-semibold">
                           Carbon-Neutral Fuels
                         </span>
@@ -374,11 +381,16 @@ export function Part2FuelsEnergy({
       ) : null}
 
       {showSec7 ? (
-        <section id="sec-7-energy-sources" className="scroll-mt-20">
+        <section
+          id="sec-7-energy-sources"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
               <CardTitle>
-                7. Energy Sources: Renewable vs. Non-Renewable
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  7. Energy Sources: Renewable vs. Non-Renewable
+                </h2>
               </CardTitle>
               <CardDescription>
                 <strong>Energy</strong> is the capacity to do work and serves as

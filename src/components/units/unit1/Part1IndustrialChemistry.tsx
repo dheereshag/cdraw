@@ -216,10 +216,17 @@ export function Part1IndustrialChemistry({
   return (
     <div className="flex flex-col gap-6">
       {showSec1 ? (
-        <section id="sec-1-fundamentals" className="scroll-mt-20">
+        <section
+          id="sec-1-fundamentals"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
-              <CardTitle>1. Fundamentals of Industrial Chemistry</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  1. Fundamentals of Industrial Chemistry
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Definition, historical evolution, and industrial scope
               </CardDescription>
@@ -249,7 +256,7 @@ export function Part1IndustrialChemistry({
                   {HISTORICAL_ERAS.map((item) => (
                     <div
                       key={item.era}
-                      className="flex flex-col gap-1.5 rounded-lg border bg-muted/30 p-3.5"
+                      className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/35 p-3.5"
                     >
                       <Badge variant="secondary" className="w-fit">
                         {item.era}
@@ -288,10 +295,17 @@ export function Part1IndustrialChemistry({
       ) : null}
 
       {showSec2 ? (
-        <section id="sec-2-terminologies" className="scroll-mt-20">
+        <section
+          id="sec-2-terminologies"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
-              <CardTitle>2. Key Terminologies &amp; Process Modes</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  2. Key Terminologies &amp; Process Modes
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Core process vocabulary, yield calculation, and batch vs.
                 continuous operation
@@ -299,7 +313,7 @@ export function Part1IndustrialChemistry({
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                   <span className="text-sm font-semibold">Feedstock</span>
                   <p className="text-sm text-muted-foreground">
                     The raw material (natural like crude oil/biomass, or
@@ -308,7 +322,7 @@ export function Part1IndustrialChemistry({
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                   <span className="text-sm font-semibold">Catalyst</span>
                   <p className="text-sm text-muted-foreground">
                     A substance that increases reaction rate without being
@@ -320,7 +334,7 @@ export function Part1IndustrialChemistry({
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                   <span className="text-sm font-semibold">Reactor</span>
                   <p className="text-sm text-muted-foreground">
                     An enclosed vessel where chemical reactions occur under
@@ -329,7 +343,7 @@ export function Part1IndustrialChemistry({
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-1 rounded-lg border p-3.5">
+                <div className="flex flex-col gap-1 rounded-lg border border-border/60 bg-muted/35 p-3.5">
                   <span className="text-sm font-semibold">By-product</span>
                   <p className="text-sm text-muted-foreground">
                     An unintended secondary product formed alongside the main
@@ -372,10 +386,17 @@ export function Part1IndustrialChemistry({
       ) : null}
 
       {showSec3 ? (
-        <section id="sec-3-integration" className="scroll-mt-20">
+        <section
+          id="sec-3-integration"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
-              <CardTitle>3. Integration with Engineering Disciplines</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  3. Integration with Engineering Disciplines
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Cross-disciplinary applications of industrial chemistry across 8
                 engineering fields
@@ -386,9 +407,9 @@ export function Part1IndustrialChemistry({
                 {DISCIPLINES.map((disc) => (
                   <div
                     key={disc.name}
-                    className="flex flex-col gap-1.5 rounded-lg border p-3.5"
+                    className="flex flex-col gap-1.5 rounded-lg border border-border/60 bg-muted/35 p-3.5"
                   >
-                    <h3 className="text-sm font-semibold">{disc.name}</h3>
+                    <h3 className="text-base font-semibold">{disc.name}</h3>
                     <p className="text-sm text-muted-foreground">
                       {disc.description}
                     </p>
@@ -401,10 +422,17 @@ export function Part1IndustrialChemistry({
       ) : null}
 
       {showSec4 ? (
-        <section id="sec-4-processes" className="scroll-mt-20">
+        <section
+          id="sec-4-processes"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
-              <CardTitle>4. Basic Industrial Processes</CardTitle>
+              <CardTitle>
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  4. Basic Industrial Processes
+                </h2>
+              </CardTitle>
               <CardDescription>
                 Industrial processes are divided into{" "}
                 <InkHighlight type="underline">
@@ -434,7 +462,7 @@ export function Part1IndustrialChemistry({
                   className="flex flex-col gap-4"
                 >
                   <div className="grid gap-4 md:grid-cols-3">
-                    <div className="flex flex-col gap-2 rounded-lg border p-4">
+                    <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
                       <Badge variant="secondary" className="w-fit">
                         1. Mechanical Operations
                       </Badge>
@@ -470,7 +498,7 @@ export function Part1IndustrialChemistry({
                       </ul>
                     </div>
 
-                    <div className="flex flex-col gap-2 rounded-lg border p-4">
+                    <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
                       <Badge variant="secondary" className="w-fit">
                         2. Heat Transfer Operations
                       </Badge>
@@ -504,7 +532,7 @@ export function Part1IndustrialChemistry({
                       </ul>
                     </div>
 
-                    <div className="flex flex-col gap-2 rounded-lg border p-4">
+                    <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
                       <Badge variant="secondary" className="w-fit">
                         3. Mass Transfer Operations
                       </Badge>
@@ -559,12 +587,17 @@ export function Part1IndustrialChemistry({
       ) : null}
 
       {showSec5 ? (
-        <section id="sec-5-haber-bosch" className="scroll-mt-20">
+        <section
+          id="sec-5-haber-bosch"
+          className="study-section scroll-mt-[var(--header-offset,7rem)] sm:scroll-mt-20"
+        >
           <Card>
             <CardHeader>
               <CardTitle>
-                5. Industrial Case Study: Ammonia Production (Haber-Bosch
-                Process)
+                <h2 className="font-serif text-lg sm:text-xl font-semibold leading-snug">
+                  5. Industrial Case Study: Ammonia Production (Haber-Bosch
+                  Process)
+                </h2>
               </CardTitle>
               <CardDescription>
                 Catalytic synthesis of ammonia from atmospheric nitrogen and
@@ -578,8 +611,8 @@ export function Part1IndustrialChemistry({
               />
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2 rounded-lg border p-4">
-                  <h3 className="text-sm font-semibold">
+                <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
+                  <h3 className="text-base font-semibold">
                     Raw Materials &amp; Applications
                   </h3>
                   <ul className="flex list-disc flex-col gap-1.5 pl-4 text-sm text-muted-foreground">
@@ -599,8 +632,8 @@ export function Part1IndustrialChemistry({
                   </ul>
                 </div>
 
-                <div className="flex flex-col gap-2 rounded-lg border p-4">
-                  <h3 className="text-sm font-semibold">
+                <div className="flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/35 p-4">
+                  <h3 className="text-base font-semibold">
                     Operating Conditions
                   </h3>
                   <ul className="flex list-disc flex-col gap-1.5 pl-4 text-sm text-muted-foreground">
